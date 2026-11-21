@@ -33,10 +33,10 @@ public:
 	Ball* mUnk0x34;
 	std::vector<PhysObj*> mUnk0x38;
 	std::vector<std::pair<RefCountPtr, RefCountPtr> > mUnk0x48;
-	int mUnk0x58;
-	int mUnk0x5C;
-	int mUnk0x60;
-	int mUnk0x64;
+	float mUnk0x58;
+	float mUnk0x5C;
+	float mUnk0x60;
+	float mUnk0x64;
 	std::vector<int> mUnk0x68;
 	bool mUnk0x78;
 
