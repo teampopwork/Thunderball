@@ -160,7 +160,14 @@ void CollisionMgr::AddObj(PhysObj* param_1)
 		if (anItr->mObject != NULL) {
 			PhysObj* aPhysObj = anItr->mObject;
 			if (param_1->mUnk0x10 == 2) {
-				if (aPhysObj->mUnk0x10 != 2 || static_cast<Ball*>(aPhysObj)->mUnk0x163 && static_cast<Ball*>(param_1)->mUnk0x163 && param_1->FUN_004326e0(aPhysObj)) {
+				if (
+					aPhysObj->mUnk0x10 != 2 ||
+					(
+						static_cast<Ball*>(aPhysObj)->mUnk0x163 &&
+						static_cast<Ball*>(param_1)->mUnk0x163 &&
+						param_1->FUN_004326e0(aPhysObj)
+					)
+				) {
 					std::vector<std::pair<PhysObj*, PhysObj*>>::value_type aPair;
 					if (aPhysObj->mUnk0x10 == 2) {
 						if (param_1->mCurSortId < aPhysObj->mCurSortId) {
