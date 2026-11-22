@@ -16,7 +16,7 @@ Hole::Hole()
     mUnk0xf8 = 0.0f;
     mUnk0xfc = 0.0f;
     mUnk0x100 = 0.0f;
-    mUnk0x10 = 1;
+    type0x10 = 1;
     mUnk0xec = 0;
     mUnk0x10c = false;
     mUnk0xf0 = 0;

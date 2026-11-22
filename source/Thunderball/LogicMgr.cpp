@@ -1167,7 +1167,7 @@ void LogicMgr::ActivatePowerup(PowerupType param_1, bool param_2)
 			PhysObj* anObj = anItr->get();
 			if (anObj->mUnk0x78 == "flipper") {
 				anObj->AddedToGame();
-				if (param_2 && mUnk0x4 == 2 && anObj->mUnk0x10 == 5) {
+				if (param_2 && mUnk0x4 == 2 && anObj->type0x10 == 5) {
 					static_cast<Ball*>(anObj)->mUnk0x148 = ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\LogicMgr.cpp1079,1559", 180);
 				}
 
@@ -1805,7 +1805,7 @@ void LogicMgr::ActivateFreeBall(bool param_1)
 			PhysObj* anObj = anItr->get();
 			if (anObj->mUnk0x5c == "bumperhole") {
 				anObj->SetActiveWithGrowAnim(anActive);
-				if (anObj->mUnk0x10 == 5 && anObj->mUnk0xb0 == 1 && mUnk0x4 == 2) {
+				if (anObj->type0x10 == 5 && anObj->mUnk0xb0 == 1 && mUnk0x4 == 2) {
 					static_cast<Poly*>(anObj)->mUnk0x140 = ModVal(
 						0,
 						"SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\LogicMgr.cpp1078,1463",
@@ -1822,7 +1822,7 @@ void LogicMgr::ActivateFreeBall(bool param_1)
 			}
 			else if (anObj->mUnk0x5c == "freeball") {
 				anObj->SetActive(param_1);
-				if (anObj->mUnk0x10 != 1) {
+				if (anObj->type0x10 != 1) {
 					if (anObj->mUnk0x28) {
 						anObj->mUnk0x24 = false;
 					}

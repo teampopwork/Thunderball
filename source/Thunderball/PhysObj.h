@@ -26,7 +26,12 @@ public:
     static void (*mNotifyCollisionFunc)(PhysObj* param_1, PhysObj* param_2);
 	static void* mNotifyCollisionData;
 
-	int mUnk0x10; // +0x10
+	// 1 = Hole
+	// 2 = Ball
+	// 3 = Special ball?? Maybe the magic hat on a ball?
+	// 4 = Line
+	// 5 = Poly
+	int type0x10; // +0x10
 
 	float left; // +0x14. x of left of bounding box.
 	float top; // +0x18. y of top of bounding box.
