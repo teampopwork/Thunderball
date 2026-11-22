@@ -1464,7 +1464,7 @@ void Board::AddObj(PhysObj* param_1, std::list<Sexy::SmartPtr<PhysObj>>::iterato
 	mUnk0x190.insert(param_2, aSmartPtr);
 
 	mCollisionMgr->AddObj(param_1);
-	if (param_1->mUnk0x10 == 2 && static_cast<Ball*>(param_1)->mUnk0x18c) {
+	if (param_1->type0x10 == 2 && static_cast<Ball*>(param_1)->mUnk0x18c) {
 		int iVar1 = 0;
 
 		for (std::list<SmartPtr<Ball>>::iterator it = mUnk0x19c.begin(); it != mUnk0x19c.end(); ++it) {
@@ -1616,7 +1616,7 @@ void Board::CreateLayers()
 				mUnk0x204.push_back(obj);
 
 				if (!obj->mUnk0x28 && !obj->mUnk0x2c) {
-					if (obj->mUnk0x10 != 2) {
+					if (obj->type0x10 != 2) {
 						mUnk0x214.push_back(obj);
 					}
 				}

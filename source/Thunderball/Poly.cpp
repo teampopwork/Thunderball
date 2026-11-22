@@ -25,7 +25,7 @@ Poly::Poly()
 	mUnk0x12d = true;
 	mUnk0x114 = 0.0f;
 	mUnk0x12e = true;
-	mUnk0x10 = 5;
+	type0x10 = 5;
 	mUnk0x12c = false;
 }
 
