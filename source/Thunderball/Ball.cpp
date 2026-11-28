@@ -25,7 +25,7 @@ Ball::Ball(bool param_1)
     mUnk0xe8 = mCurSortId;
     mUnk0x140 = param_1;
     mUnk0xe4 = 0;
-    mPhysType = (param_1 != 0 ? 1 : 0) + 2;
+    mPhysType = (param_1 != 0 ? 3 : 2);
     mRadius = mDefRadius;
     mUnk0x14c = 0;
     mUnk0x150 = 0;
