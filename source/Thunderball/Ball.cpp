@@ -894,36 +894,24 @@ void Ball::DoBallCollision(Ball* param_1)
 }
 
 // FUNCTION: POPCAPGAME1 0x0047a3b0
-void Ball::CheckBallCollision(Ball* param_1)
-{
-    SexyVector2 aDelta(param_1->mCenterX - mCenterX, param_1->mCenterY - mCenterY);
-    aDelta = aDelta.Normalize();
-
-    float aThisVX = mVelocityX;
-    float aThisVY = mVelocityY;
-    float aOtherVX = param_1->mVelocityX;
-    float aOtherVY = param_1->mVelocityY;
-
-    float aImpulse = (aDelta.y * (aThisVY - aOtherVY) + aDelta.x * (aThisVX - aOtherVX)) * 0.95f;
-    aImpulse += aImpulse;
-
-    float aCollisionSpeed = fabsf(aImpulse);
-    param_1->mUnk0x170 = aCollisionSpeed;
-    mUnk0x170 = aCollisionSpeed;
-
-    aImpulse *= 0.5f;
-    param_1->mVelocityX = aOtherVX + aImpulse * aDelta.x;
-    param_1->mVelocityY = aDelta.y * aImpulse + aOtherVY;
-    mVelocityX = aThisVX - aDelta.x * aImpulse;
-    mVelocityY = aThisVY - aDelta.y * aImpulse;
-
-    float aDx = mCenterX - param_1->mCenterX;
-    float aDy = mCenterY - param_1->mCenterY;
-    float aDistance = SexyVector2(aDx, aDy).Magnitude();
-    float aRadiusSum = mRadius + param_1->mRadius;
-
-    (void)aDistance;
-    (void)aRadiusSum;
+bool Ball::CheckBallCollision(Ball* other)
+{ 
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  
+  fVar1 = this->mCenterX - other->mCenterX;
+  fVar2 = this->mCenterY - other->mCenterY;
+  fVar3 = (other->mRadius + this->mRadius) - 0.009999999776482582;
+  fVar1 *= fVar1;
+  fVar2 *= fVar2;
+  float sum = fVar1 + fVar2;
+  fVar3 *= fVar3;
+  if (sum <= fVar3) {
+    DoBallCollision(other);
+    return true;
+  }
+  return false;
 }
 
 // FUNCTION: POPCAPGAME1 0x004775f0
