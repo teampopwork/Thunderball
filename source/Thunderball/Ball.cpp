@@ -25,8 +25,8 @@ Ball::Ball(bool param_1)
     mUnk0xe8 = mCurSortId;
     mUnk0x140 = param_1;
     mUnk0xe4 = 0;
-    type0x10 = (param_1 != 0 ? 1 : 0) + 2;
-    radius = mDefRadius;
+    mPhysType = (param_1 != 0 ? 1 : 0) + 2;
+    mRadius = mDefRadius;
     mUnk0x14c = 0;
     mUnk0x150 = 0;
     mUnk0xf8 = 0;
@@ -38,7 +38,7 @@ Ball::Ball(bool param_1)
     mUnk0x170 = 0;
     mUnk0x160 = false;
     mUnk0x163 = true;
-    isFireball = false;
+    mIsFireball = false;
     mUnk0x164 = false;
     mUnk0x165 = false;
     mUnk0x142 = false;
@@ -69,7 +69,7 @@ Ball::~Ball()
 // FUNCTION: POPCAPGAME1 0x00480400
 bool Ball::EditGetSetValHook(std::string& param_1, bool param_2)
 {
-	if (type0x10 == 2) 
+	if (mPhysType == 2) 
     {
         if (EditKeyPrefix(param_1, "mover_")) 
         {
@@ -84,7 +84,7 @@ bool Ball::EditGetSetValHook(std::string& param_1, bool param_2)
     {
         if (param_1 == "radius") 
         {
-            EditValSyncNum(radius, 2.0, 200.0);
+            EditValSyncNum(mRadius, 2.0, 200.0);
             
             if (param_2) 
             {
@@ -130,25 +130,25 @@ void Ball::SyncState(DataSync& theSync)
     theSync.SyncBoolBit(mUnk0x163);
     theSync.SyncBoolBit(local_12);
     theSync.SyncBoolBit(local_13);
-    theSync.SyncBoolBit(isFireball);
+    theSync.SyncBoolBit(mIsFireball);
     theSync.EndBit();
 
     if (!local_10) {
         if (mMover == NULL && theSync.mReader != NULL) {
             throw DataReaderException("");
         }
-        centerX = mMover->mUnk0x54;
-        centerY = mMover->mUnk0x58;
+        mCenterX = mMover->mUnk0x54;
+        mCenterY = mMover->mUnk0x58;
     } else {
-        theSync.SyncFloat(centerX);
-        theSync.SyncFloat(centerY);
+        theSync.SyncFloat(mCenterX);
+        theSync.SyncFloat(mCenterY);
     }
-    theSync.SyncFloat(radius);
-    if (type0x10 == 2) {
+    theSync.SyncFloat(mRadius);
+    if (mPhysType == 2) {
         theSync.SyncFloat(mUnk0xf4);
         theSync.SyncFloat(mUnk0xf8);
-        theSync.SyncFloat(velocityX);
-        theSync.SyncFloat(velocityY);
+        theSync.SyncFloat(mVelocityX);
+        theSync.SyncFloat(mVelocityY);
         theSync.SyncFloat(mUnk0x134);
         theSync.SyncFloat(mUnk0x138);
         theSync.SyncLong(mUnk0xe4);
@@ -223,13 +223,13 @@ void Ball::SyncState(DataSync& theSync)
     }
 
     if (theSync.mReader != NULL) {
-        bool bVar1 = isFireball;
-        left = centerX - radius;
-        right = radius + centerX;
-        top = centerY - radius;
-        bottom = centerY + radius;
-        mUnk0x104 = centerX;
-        mUnk0x108 = centerY;
+        bool bVar1 = mIsFireball;
+        mLeft = mCenterX - mRadius;
+        mRight = mRadius + mCenterX;
+        mTop = mCenterY - mRadius;
+        mBottom = mCenterY + mRadius;
+        mUnk0x104 = mCenterX;
+        mUnk0x108 = mCenterY;
         if (bVar1) {
             StartFireballSound();
         }
@@ -245,30 +245,30 @@ int Ball::GetClass()
 // FUNCTION: POPCAPGAME1 0x00474e60
 void Ball::SetPos(float x, float y)
 {
-    centerX = x;
-    centerY = y;
-    left = x - radius;
-    right = radius + x;
-    top = y - radius;
-    bottom = radius + y;
+    mCenterX = x;
+    mCenterY = y;
+    mLeft = x - mRadius;
+    mRight = mRadius + x;
+    mTop = y - mRadius;
+    mBottom = mRadius + y;
 }
 
 // FUNCTION: POPCAPGAME1 0x00474eb0
 void Ball::Translate(float dx, float dy)
 {
-    centerX += dx;
-    centerY += dy;
-    left += dx;
-    right += dx;
-    top += dy;
-    bottom += dy;
+    mCenterX += dx;
+    mCenterY += dy;
+    mLeft += dx;
+    mRight += dx;
+    mTop += dy;
+    mBottom += dy;
 }
 
 // FUNCTION: POPCAPGAME1 0x00475600
 void Ball::SetVelocity(float vx, float vy)
 {
-    velocityX = vx;
-    velocityY = vy;
+    mVelocityX = vx;
+    mVelocityY = vy;
 }
 
 // FUNCTION: POPCAPGAME1 0x0047a450
@@ -282,8 +282,8 @@ void Ball::Update()
 
 	if (mUnk0x140)
 	{
-		mUnk0xf4 = centerX;
-		mUnk0xf8 = centerY;
+		mUnk0xf4 = mCenterX;
+		mUnk0xf8 = mCenterY;
 		PhysObj::Update();
 		mUnk0x141 = true;
 		return;
@@ -304,14 +304,14 @@ void Ball::Update()
 			aHistoryCount = 6;
 
 		SexyVector2* aHistory = mUnk0x10c;
-		aHistory[aHistoryCount - 1].x = centerX;
-		aHistory[aHistoryCount - 1].y = centerY;
+		aHistory[aHistoryCount - 1].x = mCenterX;
+		aHistory[aHistoryCount - 1].y = mCenterY;
 		bool aWasSlow = mUnk0x164;
 		mUnk0x164 = false;
 		for (int i = 0; i < aHistoryCount - 1; i++)
 		{
-			float aDx = aHistory[i].x - centerX;
-			float aDy = aHistory[i].y - centerY;
+			float aDx = aHistory[i].x - mCenterX;
+			float aDy = aHistory[i].y - mCenterY;
 			float aDistanceSquared = aDx * aDx + aDy * aDy;
 			if (aDistanceSquared >= 4.0f)
 			{
@@ -327,8 +327,8 @@ void Ball::Update()
 		}
 	}
 
-	mUnk0xf4 = centerX;
-	mUnk0xf8 = centerY;
+	mUnk0xf4 = mCenterX;
+	mUnk0xf8 = mCenterY;
 	if (mUnk0x14c > 0)
 	{
 		mUnk0xe4 = 0;
@@ -346,15 +346,15 @@ void Ball::Update()
 		}
 	}
 
-	velocityY += PhysObj::mGravity;
+	mVelocityY += PhysObj::mGravity;
 	if (mUnk0x18d)
 	{
-		float aMaxHatY = centerY + 2.0;
+		float aMaxHatY = mCenterY + 2.0;
 		if (aMaxHatY < mUnk0x108)
 			mUnk0x108 = aMaxHatY;
 
-		mUnk0x104 += (centerX - mUnk0x104) * 0.25;
-		mUnk0x108 += (centerY - mUnk0x108) * 0.25;
+		mUnk0x104 += (mCenterX - mUnk0x104) * 0.25;
+		mUnk0x108 += (mCenterY - mUnk0x108) * 0.25;
 		if (mUnk0x188 != NULL)
 		{
 			float aHatX = mUnk0x104 + ModVal(
@@ -367,22 +367,22 @@ void Ball::Update()
 
 	float aMaxSpeed = ModVal(
 		0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp6,1055", 15.0f);
-	SexyVector2 aVelocity(velocityX, velocityY);
+	SexyVector2 aVelocity(mVelocityX, mVelocityY);
 	if (aVelocity.MagnitudeSquared() > aMaxSpeed * aMaxSpeed)
 	{
 		aVelocity = aVelocity.Normalize() * aMaxSpeed;
-		velocityX = aVelocity.x;
-		velocityY = aVelocity.y;
+		mVelocityX = aVelocity.x;
+		mVelocityY = aVelocity.y;
 	}
 
-	left = centerX - radius + (velocityX < 0.0f ? velocityX : 0.0f);
-	right = centerX + radius + (velocityX > 0.0f ? velocityX : 0.0f);
-	top = centerY - radius + (velocityY < 0.0f ? velocityY : 0.0f);
-	bottom = centerY + radius + (velocityY > 0.0f ? velocityY : 0.0f);
+	mLeft = mCenterX - mRadius + (mVelocityX < 0.0f ? mVelocityX : 0.0f);
+	mRight = mCenterX + mRadius + (mVelocityX > 0.0f ? mVelocityX : 0.0f);
+	mTop = mCenterY - mRadius + (mVelocityY < 0.0f ? mVelocityY : 0.0f);
+	mBottom = mCenterY + mRadius + (mVelocityY > 0.0f ? mVelocityY : 0.0f);
 	mUnk0x141 = false;
 	mUnk0x142 = false;
-	mUnk0x134 = centerX;
-	mUnk0x138 = centerY;
+	mUnk0x134 = mCenterX;
+	mUnk0x138 = mCenterY;
 }
 
 // FUNCTION: POPCAPGAME1 0x0047a8d0
@@ -390,15 +390,15 @@ void Ball::UpdateSlowMo(float param_1)
 {
     PhysObj::UpdateSlowMo(param_1);
     if (!mUnk0x140) {
-        mUnk0x134 = mUnk0xf4 * (1.0f - param_1) + centerX * param_1;
-        mUnk0x138 = mUnk0xf8 * (1.0f - param_1) + centerY * param_1;
+        mUnk0x134 = mUnk0xf4 * (1.0f - param_1) + mCenterX * param_1;
+        mUnk0x138 = mUnk0xf8 * (1.0f - param_1) + mCenterY * param_1;
     }
 }
 
 // FUNCTION: POPCAPGAME1 0x0047b0c0
 void Ball::Draw(Graphics* g)
 {
-    if (type0x10 != 3) {
+    if (mPhysType != 3) {
         if (!mUnk0x18c) {
             float local_c;
             float local_8;
@@ -408,17 +408,17 @@ void Ball::Draw(Graphics* g)
                 local_8 = mUnk0x138;
             }
             else {
-                local_c = centerX;
-                local_8 = centerY;
+                local_c = mCenterX;
+                local_8 = mCenterY;
             }
 
-            if (radius == 6.0f) {
+            if (mRadius == 6.0f) {
                 if (mUnk0x18d) {
                     DrawHat(g);
                 }
 
-                local_c -= radius;
-                local_8 -= radius;
+                local_c -= mRadius;
+                local_8 -= mRadius;
                 g->SetColorizeImages(true);
                 g->SetColor(Color(0x60000000));
                 g->DrawImageF(IMAGE_BALLSHADOW, local_c - 2.0f, local_8 - 2.0f);
@@ -427,28 +427,28 @@ void Ball::Draw(Graphics* g)
                 return;
             }
 
-            if (isFireball) {
+            if (mIsFireball) {
                 if (mUnk0x18d) {
                     DrawHat(g);
                 }
 
-                local_c -= radius;
-                local_8 -= radius;
+                local_c -= mRadius;
+                local_8 -= mRadius;
                 Board* aBoard = GetBoard();
                 float fVar3 = 0.0;
                 if (aBoard != NULL) {
                     fVar3 = aBoard->mUnk0x1c4 + ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp11,1241", 0.05f);
                 }
 
-                g->DrawImageRotatedF(IMAGE_FIREBALL, local_c - radius, local_8 - radius, fVar3, NULL);
+                g->DrawImageRotatedF(IMAGE_FIREBALL, local_c - mRadius, local_8 - mRadius, fVar3, NULL);
                 return;
             }
 
-            DrawCircle(g, local_c - 2.0f, local_8 - 2.0f, radius, IMAGE_BIGBALLSHADOW, NULL, 0);
-            DrawCircle(g, local_c, local_8, radius, IMAGE_BIGBALL, NULL, 0);
+            DrawCircle(g, local_c - 2.0f, local_8 - 2.0f, mRadius, IMAGE_BIGBALLSHADOW, NULL, 0);
+            DrawCircle(g, local_c, local_8, mRadius, IMAGE_BIGBALL, NULL, 0);
         } else {
             if (ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp10,1200", false)) {
-                DrawCircle(g, centerX, centerY, radius, IMAGE_BIGBALL, NULL, 0);
+                DrawCircle(g, mCenterX, mCenterY, mRadius, IMAGE_BIGBALL, NULL, 0);
                 return;
             }
         }
@@ -461,26 +461,26 @@ void Ball::Draw(Graphics* g)
     }
 
     if (mUnk0xb4 != NULL) {
-        DrawImage(g, centerX, centerY, 0.0f, g->mIs3D, false);
+        DrawImage(g, mCenterX, mCenterY, 0.0f, g->mIs3D, false);
         return;
     }
 
-    DrawCircle(g, centerX, centerY, radius, IMAGE_DEFINNERPEG, NULL, 0);
+    DrawCircle(g, mCenterX, mCenterY, mRadius, IMAGE_DEFINNERPEG, NULL, 0);
     g->SetColorizeImages(true);
     g->SetColor(Color(mUnk0x44));
-    DrawCircle(g, centerX, centerY, radius - 1.0f, IMAGE_DEFOUTERPEG, NULL, 0);
+    DrawCircle(g, mCenterX, mCenterY, mRadius - 1.0f, IMAGE_DEFOUTERPEG, NULL, 0);
     g->SetColorizeImages(false);
 }
 
 // FUNCTION: POPCAPGAME1 0x004838f0
 void Ball::DrawShadow(Graphics* g)
 {
-    if (type0x10 == 3) {
+    if (mPhysType == 3) {
         Rect aRect;
         aRect.mHeight = IMAGE_PEGSHADOW->mHeight;
         aRect.mWidth = IMAGE_PEGSHADOW->mWidth;
-        float local_c = (centerX - 3.0f) - radius;
-        float local_8 = (centerY - 3.0f) - radius;
+        float local_c = (mCenterX - 3.0f) - mRadius;
+        float local_8 = (mCenterY - 3.0f) - mRadius;
         bool bVar1 = mMover == NULL;
         if (bVar1) {
             aRect.mWidth -= 2;
@@ -497,16 +497,16 @@ void Ball::DrawShadow(Graphics* g)
         g->SetColorizeImages(true);
         g->SetColor(Color(ModVal(0,"SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp7,1127",0x90)));
         if (!g->mIs3D) {
-            if (radius != 10.0f) {
-                DrawCircle(g, centerX - 3.0f, centerY + 3.0f, radius, IMAGE_BIGBALLSHADOW, NULL, 0);
+            if (mRadius != 10.0f) {
+                DrawCircle(g, mCenterX - 3.0f, mCenterY + 3.0f, mRadius, IMAGE_BIGBALLSHADOW, NULL, 0);
             } else if (mMover == NULL) {
                 g->DrawImage(IMAGE_PEGSHADOW, (int)local_c, (int)local_8, aRect);
             } else {
                 gBallPegImage[8]->Draw(g, local_c, local_8);
             }
         } else {
-            if (radius != 10.0f) {
-                DrawCircle(g, centerX - 3.0f, centerY + 3.0f, radius, IMAGE_BIGBALLSHADOW, NULL, 0);
+            if (mRadius != 10.0f) {
+                DrawCircle(g, mCenterX - 3.0f, mCenterY + 3.0f, mRadius, IMAGE_BIGBALLSHADOW, NULL, 0);
             } else {
                 g->DrawImageF(IMAGE_PEGSHADOW, local_c, local_8, aRect);
             }
@@ -522,42 +522,42 @@ void Ball::DrawShadow(Graphics* g)
 // FUNCTION: POPCAPGAME1 0x00477070
 void Ball::AddedToGame()
 {
-    mUnk0xf4 = centerX;
-    mUnk0xf8 = centerY;
-    mUnk0x134 = centerX;
-    mUnk0x138 = centerY;
+    mUnk0xf4 = mCenterX;
+    mUnk0xf8 = mCenterY;
+    mUnk0x134 = mCenterX;
+    mUnk0x138 = mCenterY;
 }
 
 // FUNCTION: POPCAPGAME1 0x00474e40
 SexyVector2 Ball::GetCenter()
 {
-	return SexyVector2(centerX, centerY);
+	return SexyVector2(mCenterX, mCenterY);
 }
 
 // FUNCTION: POPCAPGAME1 0x0047df90
 float Ball::GetXPos()
 {
-	return centerX;
+	return mCenterX;
 }
 
 // FUNCTION: POPCAPGAME1 0x004547b0
 float Ball::GetYPos()
 {
-	return centerY;
+	return mCenterY;
 }
 
 // FUNCTION: POPCAPGAME1 0x00477a00
 bool Ball::IsCollidableWith(PhysObj* param_1)
 {
 	if (!mUnk0x18c) {
-        if (!mUnk0x140 || param_1->type0x10 != 2) {
+        if (!mUnk0x140 || param_1->mPhysType != 2) {
             if (mUnk0x24 && param_1->mUnk0x24) {
                 return true;
             }
         }
     }
     else if (mUnk0x4c < 11) {
-        if (param_1->mPegInfo != NULL && param_1->left != 0 && param_1->mUnk0x24) {
+        if (param_1->mPegInfo != NULL && param_1->mLeft != 0 && param_1->mUnk0x24) {
             return true;
         }
     }    
@@ -569,27 +569,27 @@ bool Ball::IsCollidableWith(PhysObj* param_1)
 void Ball::SetAbsPos(float x, float y)
 {
     SetPos(x, y);
-    mUnk0xf4 = centerX;
-    mUnk0xf8 = centerY;
-    mUnk0x134 = centerX;
-    mUnk0x138 = centerY;
-    mUnk0x104 = centerX;
-    mUnk0x108 = centerY;
+    mUnk0xf4 = mCenterX;
+    mUnk0xf8 = mCenterY;
+    mUnk0x134 = mCenterX;
+    mUnk0x138 = mCenterY;
+    mUnk0x104 = mCenterX;
+    mUnk0x108 = mCenterY;
 }
 
 // FUNCTION: POPCAPGAME1 0x00474fc0
 void Ball::SyncBounds()
 {
-    left = centerX - radius;
-    right = radius + centerX;
-    top = centerY - radius;
-    bottom = radius + centerY;
+    mLeft = mCenterX - mRadius;
+    mRight = mRadius + mCenterX;
+    mTop = mCenterY - mRadius;
+    mBottom = mRadius + mCenterY;
 }
 
 // FUNCTION: POPCAPGAME1 0x004770b0
 void Ball::SetRadius(float param_1)
 {
-    radius = param_1;
+    mRadius = param_1;
     SyncBounds();
 }
 
@@ -623,32 +623,32 @@ void Ball::StopFireballSound()
 // FUNCTION: POPCAPGAME1 0x00474fb0
 void Ball::SetFireballRadius()
 {
-    radius = 10.0f;
+    mRadius = 10.0f;
 }
 
 // FUNCTION: POPCAPGAME1 0x004770d0
 void Ball::SetFireball(bool fireball)
 {
-    isFireball = fireball;
+    mIsFireball = fireball;
     if (fireball) {
         SetFireballRadius();
         StartFireballSound();
     } else {
         StopFireballSound();
-        radius = mDefRadius;
+        mRadius = mDefRadius;
     }
 }
 
 // FUNCTION: POPCAPGAME1 0x00475200
 void Ball::DoNonCollideUpdate()
 {
-    Translate(velocityX, velocityY);
+    Translate(mVelocityX, mVelocityY);
 }
 
 // FUNCTION: POPCAPGAME1 0x00477a60
 void Ball::DrawHat(Graphics* g)
 {
-    float fVar2 = velocityX / ModVal(0,"SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp8,1164",3.0f);
+    float fVar2 = mVelocityX / ModVal(0,"SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp8,1164",3.0f);
     if ((-1.0f <= fVar2)) {
         if (fVar2 <= 1.0f) {
             fVar2 *= SEXY_PI / 4;
@@ -664,18 +664,18 @@ void Ball::DrawHat(Graphics* g)
         aHatImage = IMAGE_MAGICHAT;
     }
 
-    g->DrawImageRotatedF(aHatImage, (mUnk0x104 + mUnk0x138 - centerX) - (aHatImage->mWidth / 2), 
-    (mUnk0x108 + velocityX - centerY - (aHatImage->mHeight / 2)) - ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp9,1168", 0x14), fVar2, NULL);
+    g->DrawImageRotatedF(aHatImage, (mUnk0x104 + mUnk0x138 - mCenterX) - (aHatImage->mWidth / 2), 
+    (mUnk0x108 + mVelocityX - mCenterY - (aHatImage->mHeight / 2)) - ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp9,1168", 0x14), fVar2, NULL);
 }
 
 // FUNCTION: POPCAPGAME1 0x00475000
 bool Ball::CheckCollision(SexyVector2* param_1, SexyVector2* param_2, float param_3, float* param_4, SexyVector2* param_5)
 {
-    float fVar3 = (radius - 0.01f) + param_3;
+    float fVar3 = (mRadius - 0.01f) + param_3;
     fVar3 = fVar3 * fVar3;
 
-    float fVar1 = centerX;
-    float fVar2 = centerY;
+    float fVar1 = mCenterX;
+    float fVar2 = mCenterY;
     float fVar4 = param_1->x - fVar1;
     float fVar5 = param_1->y - fVar2;
 
@@ -716,18 +716,18 @@ bool Ball::CheckCollision(SexyVector2* param_1, SexyVector2* param_2, float para
 // FUNCTION: POPCAPGAME1 0x0047f4c0
 bool Ball::CheckCollision(PhysObj* param_1, float param_2, float param_3)
 {
-	SexyVector2 local_1c = SexyVector2(centerX, centerY);
-    SexyVector2 local_14 = SexyVector2(velocityX, velocityY);
+	SexyVector2 local_1c = SexyVector2(mCenterX, mCenterY);
+    SexyVector2 local_14 = SexyVector2(mVelocityX, mVelocityY);
     SexyVector2 local_c = SexyVector2(0.0f, 0.0f);
     SexyVector2 local_20 = SexyVector2(0.0f, 0.0f);
     SexyVector2 local_2c = SexyVector2(0.0f, 0.0f);
     SexyVector2 local_34 = SexyVector2(0.0f, 0.0f);
-    param_3 += radius;
-    if (param_1->type0x10 == 5) {
+    param_3 += mRadius;
+    if (param_1->mPhysType == 5) {
         if (((Poly*)param_1)->CheckCollision(&local_1c, &local_14, param_3, &param_2, &local_c, &local_20, &local_34, &local_2c)) {
             return true;
         }
-    } else if (param_1->type0x10 == 3) {
+    } else if (param_1->mPhysType == 3) {
         if (((Ball*)param_1)->CheckCollision(&local_1c, &local_14, param_3, &param_2, &local_c)) {
             return true;
         }
@@ -767,22 +767,22 @@ void Ball::SetHat(bool param_1, bool param_2)
             mUnk0x188 = new Ball(false);
         }
         aBall->mUnk0x18c = true;
-        aBall->isFireball = true;
+        aBall->mIsFireball = true;
         aBall->mUnk0x24 = false;
-        aBall->radius = ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp0,369", 0x14);
+        aBall->mRadius = ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\Ball.cpp0,369", 0x14);
         Board* aBoard = GetBoard();
         if (aBoard != NULL) {
             aBoard->AddObj(aBall);
         }
     } else if (param_1) {
         float fVar3;
-        if (centerX <= 325.0f) {
-            fVar3 = centerX + 200.0f;
+        if (mCenterX <= 325.0f) {
+            fVar3 = mCenterX + 200.0f;
         } else {
-            fVar3 = centerX - 200.0f;
+            fVar3 = mCenterX - 200.0f;
         }
         mUnk0x104 = fVar3;
-        mUnk0x108 = centerY - 200.0f;
+        mUnk0x108 = mCenterY - 200.0f;
     } else {
         if (mUnk0x188 != NULL) {
             Board* aBoard = GetBoard();
@@ -797,9 +797,9 @@ void Ball::SetHat(bool param_1, bool param_2)
 // FUNCTION: POPCAPGAME1 0x00477110
 void Ball::DoBallBallCollision(Ball* param_1)
 {
-    SexyVector2 local_2c(param_1->centerX - centerX, param_1->centerY - centerY);
+    SexyVector2 local_2c(param_1->mCenterX - mCenterX, param_1->mCenterY - mCenterY);
     SexyVector2 local_24 = local_2c.Normalize();
-    float fVar5 = (local_24.y * (velocityY - param_1->velocityY) + local_24.x * (velocityX - param_1->velocityX)) * 0.95f;
+    float fVar5 = (local_24.y * (mVelocityY - param_1->mVelocityY) + local_24.x * (mVelocityX - param_1->mVelocityX)) * 0.95f;
     fVar5 += fVar5;
 
     float fVar4 = fabsf(fVar5);
@@ -808,12 +808,12 @@ void Ball::DoBallBallCollision(Ball* param_1)
 
     fVar5 = fVar5 * 0.5f;
 
-    param_1->velocityX += fVar5 * local_24.x;
-    param_1->velocityY += fVar5 * local_24.y;
-    velocityX = local_24.x * -fVar5;
-    velocityY = local_24.y * -fVar5;
+    param_1->mVelocityX += fVar5 * local_24.x;
+    param_1->mVelocityY += fVar5 * local_24.y;
+    mVelocityX = local_24.x * -fVar5;
+    mVelocityY = local_24.y * -fVar5;
 
-    float fVar1 = (radius - param_1->radius) - SexyVector2(centerX - param_1->centerX, centerY - param_1->centerY).Magnitude();
+    float fVar1 = (mRadius - param_1->mRadius) - SexyVector2(mCenterX - param_1->mCenterX, mCenterY - param_1->mCenterY).Magnitude();
     if (0.0f < fVar1) {
         local_24 *= fVar1;
         param_1->Translate(local_24.x, local_24.y);
@@ -828,19 +828,19 @@ void Ball::DoBallBallCollision(Ball* param_1)
 // FUNCTION: POPCAPGAME1 0x00477340
 void Ball::DoBallPegCollision(Ball* param_1)
 {
-	float aDx = centerX - param_1->centerX;
-	float aDy = centerY - param_1->centerY;
+	float aDx = mCenterX - param_1->mCenterX;
+	float aDy = mCenterY - param_1->mCenterY;
 	float aDistanceSquared = aDx * aDx + aDy * aDy;
-	float aThisRadius = radius;
-	float anOtherRadius = param_1->radius;
+	float aThisRadius = mRadius;
+	float anOtherRadius = param_1->mRadius;
 	SexyVector2 aNormal = SexyVector2(
-		param_1->centerX - centerX,
-		param_1->centerY - centerY).Normalize();
+		param_1->mCenterX - mCenterX,
+		param_1->mCenterY - mCenterY).Normalize();
 
-	float aThisVX = velocityX;
-	float aThisVY = velocityY;
-	float anOtherVX = param_1->velocityX;
-	float anOtherVY = param_1->velocityY;
+	float aThisVX = mVelocityX;
+	float aThisVY = mVelocityY;
+	float anOtherVX = param_1->mVelocityX;
+	float anOtherVY = param_1->mVelocityY;
 	mUnk0x168 = -aNormal;
 
 	float aBounce = param_1->mUnk0x34;
@@ -859,11 +859,11 @@ void Ball::DoBallPegCollision(Ball* param_1)
 		anImpulse += anImpulse;
 	mUnk0x170 = fabs(anImpulse);
 
-	if (!isFireball || param_1->mPegInfo.get() == NULL)
+	if (!mIsFireball || param_1->mPegInfo.get() == NULL)
 	{
 		float aResponse = -(anImpulse / 999999995905.0) * 999999995904.0;
-		velocityX = aThisVX + aResponse * aNormal.x;
-		velocityY = aThisVY + aResponse * aNormal.y;
+		mVelocityX = aThisVX + aResponse * aNormal.x;
+		mVelocityY = aThisVY + aResponse * aNormal.y;
 		float anOverlap = aThisRadius + anOtherRadius - sqrtf(aDistanceSquared);
 		Translate(-anOverlap * aNormal.x, -anOverlap * aNormal.y);
 		if (param_1->mUnk0x2b)
@@ -896,13 +896,13 @@ void Ball::DoBallCollision(Ball* param_1)
 // FUNCTION: POPCAPGAME1 0x0047a3b0
 void Ball::CheckBallCollision(Ball* param_1)
 {
-    SexyVector2 aDelta(param_1->centerX - centerX, param_1->centerY - centerY);
+    SexyVector2 aDelta(param_1->mCenterX - mCenterX, param_1->mCenterY - mCenterY);
     aDelta = aDelta.Normalize();
 
-    float aThisVX = velocityX;
-    float aThisVY = velocityY;
-    float aOtherVX = param_1->velocityX;
-    float aOtherVY = param_1->velocityY;
+    float aThisVX = mVelocityX;
+    float aThisVY = mVelocityY;
+    float aOtherVX = param_1->mVelocityX;
+    float aOtherVY = param_1->mVelocityY;
 
     float aImpulse = (aDelta.y * (aThisVY - aOtherVY) + aDelta.x * (aThisVX - aOtherVX)) * 0.95f;
     aImpulse += aImpulse;
@@ -912,15 +912,15 @@ void Ball::CheckBallCollision(Ball* param_1)
     mUnk0x170 = aCollisionSpeed;
 
     aImpulse *= 0.5f;
-    param_1->velocityX = aOtherVX + aImpulse * aDelta.x;
-    param_1->velocityY = aDelta.y * aImpulse + aOtherVY;
-    velocityX = aThisVX - aDelta.x * aImpulse;
-    velocityY = aThisVY - aDelta.y * aImpulse;
+    param_1->mVelocityX = aOtherVX + aImpulse * aDelta.x;
+    param_1->mVelocityY = aDelta.y * aImpulse + aOtherVY;
+    mVelocityX = aThisVX - aDelta.x * aImpulse;
+    mVelocityY = aThisVY - aDelta.y * aImpulse;
 
-    float aDx = centerX - param_1->centerX;
-    float aDy = centerY - param_1->centerY;
+    float aDx = mCenterX - param_1->mCenterX;
+    float aDy = mCenterY - param_1->mCenterY;
     float aDistance = SexyVector2(aDx, aDy).Magnitude();
-    float aRadiusSum = radius + param_1->radius;
+    float aRadiusSum = mRadius + param_1->mRadius;
 
     (void)aDistance;
     (void)aRadiusSum;
@@ -937,7 +937,7 @@ void Ball::DoLineCollision(
 )
 {
 	mUnk0x168 = *param_3;
-	if (isFireball && param_2->mPegInfo.get() != NULL)
+	if (mIsFireball && param_2->mPegInfo.get() != NULL)
 	{
 		if (mNotifyCollisionFunc != NULL)
 			mNotifyCollisionFunc(this, param_2);
@@ -972,8 +972,8 @@ void Ball::DoLineCollision(
 			*param_6 = SexyVector2(0.0f, 0.0f);
 		else
 			*param_6 = *param_3 * aRotationDot;
-		velocityX = param_5->x + aTangent.x + param_6->x;
-		velocityY = param_5->y + aTangent.y + param_6->y;
+		mVelocityX = param_5->x + aTangent.x + param_6->x;
+		mVelocityY = param_5->y + aTangent.y + param_6->y;
 	}
 	else
 	{
@@ -985,16 +985,16 @@ void Ball::DoLineCollision(
 		if (anAddedVelocity.Dot(*param_3) > 0.0f)
 			Translate(anAddedVelocity.x, anAddedVelocity.y);
 		*param_1 += anAddedVelocity;
-		velocityX = param_1->x;
-		velocityY = param_1->y;
+		mVelocityX = param_1->x;
+		mVelocityY = param_1->y;
 
 		float aMaxSpeed = param_2->mUnk0x3c;
 		if (aMaxSpeed > 0.0f &&
-			aMaxSpeed * aMaxSpeed < velocityX * velocityX + velocityY * velocityY)
+			aMaxSpeed * aMaxSpeed < mVelocityX * mVelocityX + mVelocityY * mVelocityY)
 		{
-			SexyVector2 aVelocity = SexyVector2(velocityX, velocityY).Normalize() * aMaxSpeed;
-			velocityX = aVelocity.x;
-			velocityY = aVelocity.y;
+			SexyVector2 aVelocity = SexyVector2(mVelocityX, mVelocityY).Normalize() * aMaxSpeed;
+			mVelocityX = aVelocity.x;
+			mVelocityY = aVelocity.y;
 		}
 	}
 
@@ -1019,8 +1019,8 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 
 	while (true)
 	{
-		SexyVector2 aPosition(centerX, centerY);
-		SexyVector2 aVelocity(velocityX, velocityY);
+		SexyVector2 aPosition(mCenterX, mCenterY);
+		SexyVector2 aVelocity(mVelocityX, mVelocityY);
 		SexyVector2 aHitPoint(0.0f, 0.0f);
 		SexyVector2 aHitNormal(0.0f, 0.0f);
 		SexyVector2 aHitVelocity(0.0f, 0.0f);
@@ -1031,24 +1031,24 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 		{
 			PhysObj* anObject = (*param_1)[i];
 			bool didHit = false;
-			if (anObject->type0x10 == 4)
+			if (anObject->mPhysType == 4)
 			{
 				didHit = ((Line*) anObject)->CheckCollision(
-					&aPosition, &aVelocity, radius, &aHitTime,
+					&aPosition, &aVelocity, mRadius, &aHitTime,
 					&aHitPoint, &aHitNormal, &aHitVelocity, true);
 				if (didHit)
 					anAngularVelocity = SexyVector2(0.0f, 0.0f);
 			}
-			else if (anObject->type0x10 == 5)
+			else if (anObject->mPhysType == 5)
 			{
 				didHit = ((Poly*) anObject)->CheckCollision(
-					&aPosition, &aVelocity, radius, &aHitTime,
+					&aPosition, &aVelocity, mRadius, &aHitTime,
 					&aHitPoint, &aHitNormal, &aHitVelocity, &anAngularVelocity);
 			}
-			else if (anObject->type0x10 == 3)
+			else if (anObject->mPhysType == 3)
 			{
 				didHit = ((Ball*) anObject)->CheckCollision(
-					&aPosition, &aVelocity, radius, &aHitTime, &aHitPoint);
+					&aPosition, &aVelocity, mRadius, &aHitTime, &aHitPoint);
 			}
 
 			if (didHit)
@@ -1058,7 +1058,7 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 		if (aHitObject == NULL)
 			break;
 
-		if (!isFireball || aHitObject->mPegInfo.get() == NULL)
+		if (!mIsFireball || aHitObject->mPegInfo.get() == NULL)
 		{
 			mUnk0x142 = true;
 			mUnk0x165 = true;
@@ -1066,7 +1066,7 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 			if (param_2 != NULL && anIteration == 0)
 				*param_2 = aHitPoint;
 
-			if (aHitObject->type0x10 == 3)
+			if (aHitObject->mPhysType == 3)
 			{
 				SetPos(aHitPoint.x, aHitPoint.y);
 				DoBallCollision((Ball*) aHitObject);
@@ -1078,8 +1078,8 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 					&aHitPoint, &aHitVelocity, &anAngularVelocity);
 			}
 
-			mUnk0x134 = centerX;
-			mUnk0x138 = centerY;
+			mUnk0x134 = mCenterX;
+			mUnk0x138 = mCenterY;
 			aRemainingTime -= aHitTime;
 			aHitTime = aRemainingTime;
 		}
@@ -1102,7 +1102,7 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 			return didCollide;
 	}
 
-	centerX += aRemainingTime * velocityX;
-	centerY += aRemainingTime * velocityY;
+	mCenterX += aRemainingTime * mVelocityX;
+	mCenterY += aRemainingTime * mVelocityY;
 	return didCollide;
 }

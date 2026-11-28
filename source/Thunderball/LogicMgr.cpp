@@ -1167,7 +1167,7 @@ void LogicMgr::ActivatePowerup(PowerupType param_1, bool param_2)
 			PhysObj* anObj = anItr->get();
 			if (anObj->mUnk0x78 == "flipper") {
 				anObj->AddedToGame();
-				if (param_2 && mUnk0x4 == 2 && anObj->type0x10 == 5) {
+				if (param_2 && mUnk0x4 == 2 && anObj->mPhysType == 5) {
 					static_cast<Ball*>(anObj)->mUnk0x148 = ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\LogicMgr.cpp1079,1559", 180);
 				}
 
@@ -1465,8 +1465,8 @@ void LogicMgr::DoFeverSlow()
 	mBoard->mSoundMgr->AddSound(SOUND_SLOWMO, 0.0f, 0, 0, 30, -1.0f);
 	if (mBoard->mUnk0x19c.size() == 1 && !mUnk0xfa) {
 		Ball* aBall = mBoard->mUnk0x19c.front();
-		float fVar1 = aBall->velocityY;
-		float fVar5 = aBall->velocityX;
+		float fVar1 = aBall->mVelocityY;
+		float fVar5 = aBall->mVelocityX;
 		fVar1 = fVar5 * fVar5 + fVar1 * fVar1;
 		fVar5 = ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\LogicMgr.cpp1245,3766", 1.0f);
 		if (fVar5 < fVar1 != (fVar5 == fVar1)) {
@@ -1689,7 +1689,7 @@ void LogicMgr::SetWearHat(bool param_1)
 	if (aBall != NULL) {
 		aBall->SetHat(param_1, false);
 		if (param_1) {
-			aBall->SetAbsPos(aBall->centerX, aBall->centerY);
+			aBall->SetAbsPos(aBall->mCenterX, aBall->mCenterY);
 		}
 	}
 }
@@ -1805,7 +1805,7 @@ void LogicMgr::ActivateFreeBall(bool param_1)
 			PhysObj* anObj = anItr->get();
 			if (anObj->mUnk0x5c == "bumperhole") {
 				anObj->SetActiveWithGrowAnim(anActive);
-				if (anObj->type0x10 == 5 && anObj->mUnk0xb0 == 1 && mUnk0x4 == 2) {
+				if (anObj->mPhysType == 5 && anObj->mUnk0xb0 == 1 && mUnk0x4 == 2) {
 					static_cast<Poly*>(anObj)->mUnk0x140 = ModVal(
 						0,
 						"SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\LogicMgr.cpp1078,1463",
@@ -1822,7 +1822,7 @@ void LogicMgr::ActivateFreeBall(bool param_1)
 			}
 			else if (anObj->mUnk0x5c == "freeball") {
 				anObj->SetActive(param_1);
-				if (anObj->type0x10 != 1) {
+				if (anObj->mPhysType != 1) {
 					if (anObj->mUnk0x28) {
 						anObj->mUnk0x24 = false;
 					}

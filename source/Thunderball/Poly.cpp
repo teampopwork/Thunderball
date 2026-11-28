@@ -25,7 +25,7 @@ Poly::Poly()
 	mUnk0x12d = true;
 	mUnk0x114 = 0.0f;
 	mUnk0x12e = true;
-	type0x10 = 5;
+	mPhysType = 5;
 	mUnk0x12c = false;
 }
 
@@ -201,8 +201,8 @@ void Poly::EditDrawOutline(Graphics* g)
 void Poly::EditDrawPoints(Graphics* g)
 {
 	EnsureLines();
-	float centerX = (right + left) * 0.5f;
-	float centerY = (bottom + top) * 0.5f;
+	float centerX = (mRight + mLeft) * 0.5f;
+	float centerY = (mBottom + mTop) * 0.5f;
 	if ((mUnk0x114 < centerX - 10.0f || mUnk0x114 > centerX + 10.0f ||
 		 mUnk0x118 < centerY - 10.0f || mUnk0x118 > centerY + 10.0f) &&
 		!PointInside(mUnk0x114, mUnk0x118)) {
@@ -246,16 +246,16 @@ bool Poly::EditContains(float param_1, float param_2, bool param_3)
 	int iVar4 = (int) param_2;
 	int iVar3 = (int) param_1;
 	if (iVar3 < iVar1 || iVar1 + 10 <= iVar3 || iVar4 < iVar2 || iVar2 + 10 <= iVar4) {
-		if (param_1 < left - local_30) {
+		if (param_1 < mLeft - local_30) {
 			return false;
 		}
-		if (local_30 < right - param_1) {
+		if (local_30 < mRight - param_1) {
 			return false;
 		}
-		if (param_2 < top - local_30) {
+		if (param_2 < mTop - local_30) {
 			return false;
 		}
-		if (local_30 + bottom < param_2) {
+		if (local_30 + mBottom < param_2) {
 			return false;
 		}
 
@@ -316,48 +316,48 @@ void Poly::EditDoPointDrag(float param_1, float param_2)
 		return;
 	}
 
-	float left = rect.mX;
-	float top = rect.mY;
-	float right = rect.mX + rect.mWidth;
-	float bottom = rect.mY + rect.mHeight;
+	float mLeft = rect.mX;
+	float mTop = rect.mY;
+	float mRight = rect.mX + rect.mWidth;
+	float mBottom = rect.mY + rect.mHeight;
 	switch (mUnk0xd8) {
 	case 1:
-		left = param_1;
+		mLeft = param_1;
 	case 2:
-		top = param_2;
+		mTop = param_2;
 		break;
 	case 3:
-		right = param_1;
-		top = param_2;
+		mRight = param_1;
+		mTop = param_2;
 		break;
 	case 4:
-		left = param_1;
+		mLeft = param_1;
 		break;
 	case 5:
-		right = param_1;
+		mRight = param_1;
 		break;
 	case 6:
-		left = param_1;
+		mLeft = param_1;
 	case 7:
-		bottom = param_2;
+		mBottom = param_2;
 		break;
 	case 8:
-		right = param_1;
-		bottom = param_2;
+		mRight = param_1;
+		mBottom = param_2;
 		break;
 	default:
 		return;
 	}
 
-	if (right < left) {
-		std::swap(left, right);
+	if (mRight < mLeft) {
+		std::swap(mLeft, mRight);
 	}
-	if (bottom < top) {
-		std::swap(top, bottom);
+	if (mBottom < mTop) {
+		std::swap(mTop, mBottom);
 	}
-	float height = max((bottom - top) + 1.0f, 1.0f);
-	float width = max((right - left) + 1.0f, 1.0f);
-	InitFromRect(left, top, width, height);
+	float height = max((mBottom - mTop) + 1.0f, 1.0f);
+	float width = max((mRight - mLeft) + 1.0f, 1.0f);
+	InitFromRect(mLeft, mTop, width, height);
 }
 
 // FUNCTION: POPCAPGAME1 0x0052a680
@@ -393,10 +393,10 @@ void Poly::SetPos(float param_1, float param_2)
 	float fVar2 = param_2 - mUnk0x118;
 	mUnk0x114 = param_1;
 	mUnk0x118 = param_2;
-	left += fVar1;
-	right += fVar1;
-	top += fVar2;
-	bottom += fVar2;
+	mLeft += fVar1;
+	mRight += fVar1;
+	mTop += fVar2;
+	mBottom += fVar2;
 }
 
 // FUNCTION: POPCAPGAME1 0x00476d30
@@ -645,10 +645,10 @@ void Poly::AddBubbles(int param_1)
 
 			int xPos = 0.0f;
 			if (!mUnk0x130) {
-				xPos = left;
+				xPos = mLeft;
 			}
 			else {
-				xPos = right;
+				xPos = mRight;
 			}
 			int yPos = mUnk0x118;
 
@@ -669,10 +669,10 @@ void Poly::ActualSetPos(float param_1, float param_2)
 	float fVar4 = param_2 - mUnk0x118;
 	mUnk0x114 = param_1;
 	mUnk0x118 = param_2;
-	left = left + fVar3;
-	right = right + fVar3;
-	top = top + fVar4;
-	bottom = bottom + fVar4;
+	mLeft = mLeft + fVar3;
+	mRight = mRight + fVar3;
+	mTop = mTop + fVar4;
+	mBottom = mBottom + fVar4;
 
 	int i = 0;
 	for (std::vector<SmartPtr<Line>>::iterator it = mUnk0x108.begin(); it != mUnk0x108.end(); ++it, i++) {
@@ -685,22 +685,22 @@ void Poly::ActualSetPos(float param_1, float param_2)
 // FUNCTION: POPCAPGAME1 0x0047bab0
 void Poly::CalcBoundingBox()
 {
-	left = 1.0e12f;
-	top = 1.0e12f;
-	right = -1.0e12f;
-	bottom = -1.0e12f;
+	mLeft = 1.0e12f;
+	mTop = 1.0e12f;
+	mRight = -1.0e12f;
+	mBottom = -1.0e12f;
 
 	for (std::vector<SmartPtr<Line>>::iterator it = mUnk0x108.begin(); it != mUnk0x108.end(); ++it)
 	{
 		Line* aLine = *it;
-		if (aLine->left < left)
-			left = aLine->left;
-		if (right < aLine->right)
-			right = aLine->right;
-		if (aLine->top < top)
-			top = aLine->top;
-		if (bottom < aLine->bottom)
-			bottom = aLine->bottom;
+		if (aLine->mLeft < mLeft)
+			mLeft = aLine->mLeft;
+		if (mRight < aLine->mRight)
+			mRight = aLine->mRight;
+		if (aLine->mTop < mTop)
+			mTop = aLine->mTop;
+		if (mBottom < aLine->mBottom)
+			mBottom = aLine->mBottom;
 	}
 }
 
@@ -785,10 +785,10 @@ void Poly::InitRotatedFromPoints(float param_1)
 // FUNCTION: POPCAPGAME1 0x0047a010
 void Poly::DelayedInitRotatedFromPoints(float param_1)
 {
-	top = 1000000000000;
-	left = 1000000000000;
-	bottom = -1000000000000;
-	right = -1000000000000;
+	mTop = 1000000000000;
+	mLeft = 1000000000000;
+	mBottom = -1000000000000;
+	mRight = -1000000000000;
 
 	float fVar1 = cos(param_1);
 	float fVar2 = sin(param_1);
@@ -799,17 +799,17 @@ void Poly::DelayedInitRotatedFromPoints(float param_1)
 		float fVar3 = fVar2 * y + fVar1 * x + mUnk0x114;
 		float fVar4 = (y * fVar1 - fVar2 * x) + mUnk0x118;
 
-		if (fVar3 < left) {
-			left = fVar3;
+		if (fVar3 < mLeft) {
+			mLeft = fVar3;
 		}
-		if (right < fVar3 && fVar3 != right) {
-			right = fVar3;
+		if (mRight < fVar3 && fVar3 != mRight) {
+			mRight = fVar3;
 		}
-		if (fVar4 < top) {
-			top = fVar4;
+		if (fVar4 < mTop) {
+			mTop = fVar4;
 		}
-		if (bottom <= fVar4 && fVar4 != bottom) {
-			bottom = fVar4;
+		if (mBottom <= fVar4 && fVar4 != mBottom) {
+			mBottom = fVar4;
 		}
 	}
 
@@ -889,10 +889,10 @@ bool Poly::EditIntersects(Rect* param_1)
 	}
 
 	Rect aBounds(
-		(int) left,
-		(int) top,
-		(int) (right - left),
-		(int) (bottom - top));
+		(int) mLeft,
+		(int) mTop,
+		(int) (mRight - mLeft),
+		(int) (mBottom - mTop));
 	if (!aBounds.Intersects(*param_1))
 		return false;
 
@@ -954,10 +954,10 @@ bool Poly::CheckCollision(
 	SexyVector2* param_8
 )
 {
-	if (left - 20.0f > param_1->x + param_3 ||
-		param_1->x - param_3 > right + 20.0f ||
-		top - 20.0f > param_1->y + param_3 ||
-		param_1->y - param_3 > bottom + 20.0f)
+	if (mLeft - 20.0f > param_1->x + param_3 ||
+		param_1->x - param_3 > mRight + 20.0f ||
+		mTop - 20.0f > param_1->y + param_3 ||
+		param_1->y - param_3 > mBottom + 20.0f)
 	{
 		return false;
 	}
@@ -1273,10 +1273,10 @@ void Poly::SyncCommon(DataSync& theSync, bool param_2)
 			if (theSync.mWriter != NULL) {
 				EnsureLines();
 			}
-			theSync.SyncFloat(left);
-			theSync.SyncFloat(right);
-			theSync.SyncFloat(top);
-			theSync.SyncFloat(bottom);
+			theSync.SyncFloat(mLeft);
+			theSync.SyncFloat(mRight);
+			theSync.SyncFloat(mTop);
+			theSync.SyncFloat(mBottom);
 			DataSync_SyncSTLVectorImplSimple(theSync, mUnk0xf8, DataSyncFunc_SyncSexyVector2());
 			DataSync_SyncSTLVectorImplSimple(theSync, mUnk0x108, DataSyncFunc_SyncClassPtr<Line>());
 		} else if (theSync.mReader != NULL) {

@@ -31,12 +31,12 @@ public:
 	// 3 = Special ball?? Maybe the magic hat on a ball?
 	// 4 = Line
 	// 5 = Poly
-	int type0x10; // +0x10
+	int mPhysType; // +0x10
 
-	float left; // +0x14. x of left of bounding box.
-	float top; // +0x18. y of top of bounding box.
-	float right; // +0x1c. x of right of bounding box.
-	float bottom; // +0x20. y of bottom of bounding box.
+	float mLeft; // +0x14. x of left of bounding box.
+	float mTop; // +0x18. y of top of bounding box.
+	float mRight; // +0x1c. x of right of bounding box.
+	float mBottom; // +0x20. y of bottom of bounding box.
 
 	bool mUnk0x24;
 	bool mUnk0x25;

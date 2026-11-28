@@ -36,7 +36,7 @@ void* Sexy::PhysObj::mNotifyCollisionData = NULL;
 // FUNCTION: POPCAPGAME1 0x00480660
 PhysObj::PhysObj()
 {
-	type0x10 = 0;
+	mPhysType = 0;
 	mUnk0x24 = true;
 	mUnk0x25 = true;
 	mUnk0x26 = true;
@@ -102,13 +102,13 @@ int PhysObj::GetClass()
 // FUNCTION: POPCAPGAME1 0x0047d350
 float PhysObj::GetXPos()
 {
-	return (right + left) * 0.5f;
+	return (mRight + mLeft) * 0.5f;
 }
 
 // FUNCTION: POPCAPGAME1 0x0047d370
 float PhysObj::GetYPos()
 {
-	return (bottom + top) * 0.5f;
+	return (mBottom + mTop) * 0.5f;
 }
 
 // FUNCTION: POPCAPGAME1 0x0053ea70
@@ -119,10 +119,10 @@ void PhysObj::SetPos(float theX, float theY)
 // FUNCTION: POPCAPGAME1 0x00476b00
 void PhysObj::Translate(float theDx, float theDy)
 {
-	left += theDx;
-	top += theDx;
-	right += theDy;
-	bottom += theDy;
+	mLeft += theDx;
+	mTop += theDx;
+	mRight += theDy;
+	mBottom += theDy;
 }
 
 // FUNCTION: POPCAPGAME1 0x0053ea70
@@ -242,7 +242,7 @@ uint PhysObj::GetTypeFlags()
 		uVar3 = 0x1000;
 	}
 
-	if (type0x10 == 2 || type0x10 == 3) {
+	if (mPhysType == 2 || mPhysType == 3) {
 		uVar3 |= 2;
 	}
 	else {
@@ -425,7 +425,7 @@ void PhysObj::EditDrawMovement(Graphics* g)
 // FUNCTION: POPCAPGAME1 0x00476b50
 void PhysObj::EditDrawOutline(Graphics* g)
 {
-	g->DrawRect((int) left, (int) top, (int) (right - left), (int) (bottom - top));
+	g->DrawRect((int) mLeft, (int) mTop, (int) (mRight - mLeft), (int) (mBottom - mTop));
 }
 
 // FUNCTION: POPCAPGAME1 0x004797c0
@@ -528,7 +528,7 @@ void PhysObj::EditDoPointDrag(float param_1, float param_2)
 // FUNCTION: POPCAPGAME1 0x00476a30
 bool PhysObj::EditContains(float param_1, float param_2, bool param_3)
 {
-	if ((((param_1 < left) || (right < param_1)) || (param_2 < top)) || (bottom < param_2)) {
+	if ((((param_1 < mLeft) || (mRight < param_1)) || (param_2 < mTop)) || (mBottom < param_2)) {
 		return false;
 	}
 	else {
@@ -539,10 +539,10 @@ bool PhysObj::EditContains(float param_1, float param_2, bool param_3)
 // FUNCTION: POPCAPGAME1 0x00479740
 bool PhysObj::EditIntersects(Rect* param_1)
 {
-	int var1 = (int) left;
-	int var2 = (int) top;
-	int var3 = (int) (right - left);
-	int var4 = (int) (bottom - top);
+	int var1 = (int) mLeft;
+	int var2 = (int) mTop;
+	int var3 = (int) (mRight - mLeft);
+	int var4 = (int) (mBottom - mTop);
 
 	if (param_1->mX < var1 + var3 &&
 		param_1->mY < var2 + var4 &&
@@ -734,10 +734,10 @@ bool PhysObj::EditGetSetValHook(const std::string& param_1, bool param_2)
 	else if (param_1 == "physobj_align") {
 		float fVar1 = GetOrigX();
 		float fVar2 = GetOrigY();
-		float fVar3 = fVar1 - left;
-		float fVar4 = 640.0f - (right - fVar1);
-		float fVar5 = fVar2 - top;
-		float fVar6 = 480.0f - (bottom - fVar2);
+		float fVar3 = fVar1 - mLeft;
+		float fVar4 = 640.0f - (mRight - fVar1);
+		float fVar5 = fVar2 - mTop;
+		float fVar6 = 480.0f - (mBottom - fVar2);
 
 		if (param_2) {
 			uint uVar1 = (int) mEditVal->ToNum() & 3;
@@ -1111,13 +1111,13 @@ void PhysObj::SyncState(DataSync& theSync)
 // FUNCTION: POPCAPGAME1 0x00476a00
 SexyVector2 PhysObj::GetCenter()
 {
-	return SexyVector2((right + left) * 0.5, (bottom + top) * 0.5);
+	return SexyVector2((mRight + mLeft) * 0.5, (mBottom + mTop) * 0.5);
 }
 
 // FUNCTION: POPCAPGAME1 0x004326e0
 bool PhysObj::FUN_004326e0(PhysObj* param_1)
 {
-	if (left <= param_1->right && (param_1->left < right != param_1->left == right && top <= param_1->bottom && (param_1->top < bottom != param_1->top == bottom))) {
+	if (mLeft <= param_1->mRight && (param_1->mLeft < mRight != param_1->mLeft == mRight && mTop <= param_1->mBottom && (param_1->mTop < mBottom != param_1->mTop == mBottom))) {
 		return true;
 	}
 }

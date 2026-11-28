@@ -383,8 +383,8 @@ void PegInfo::DrawBall(Ball* param_1, Graphics* param_2)
 		cel += 4;
 	}
 
-	float x = param_1->centerX - param_1->radius;
-	float y = param_1->centerY - param_1->radius;
+	float x = param_1->mCenterX - param_1->mRadius;
+	float y = param_1->mCenterY - param_1->mRadius;
 
 	if (!param_2->mIs3D) {
 		if (param_1->mMover != NULL) {

@@ -51,7 +51,7 @@ Line::Line()
 	mUnk0x108 = 0.0f;
 	mUnk0xfc = 0.0f;
 	mUnk0x100 = 0.0f;
-	type0x10 = 4;
+	mPhysType = 4;
 	mUnk0x111 = false;
 }
 
@@ -62,7 +62,7 @@ Line::Line(float param_1, float param_2, float param_3, float param_4)
 	mUnk0x108 = 0.0f;
 	mUnk0xfc = 0.0f;
 	mUnk0x100 = 0.0f;
-	type0x10 = 4;
+	mPhysType = 4;
 	mUnk0x111 = false;
 	Init(param_1, param_2, param_3, param_4);
 }
@@ -202,19 +202,19 @@ void Line::SetPos(float theX, float theY)
 	mUnk0xf0 = mUnk0xe4 + theX;
 	mUnk0xf8 = mUnk0xe8 + theY;
 	mUnk0x10c = -(mUnk0x104 * theX + mUnk0x108 * theY);
-	left = theX;
-	right = mUnk0xf0;
-	top = theY;
-	bottom = mUnk0xf8;
+	mLeft = theX;
+	mRight = mUnk0xf0;
+	mTop = theY;
+	mBottom = mUnk0xf8;
 	if (mUnk0xf0 < theX) {
-		float aTemp = left;
-		left = right;
-		right = aTemp;
+		float aTemp = mLeft;
+		mLeft = mRight;
+		mRight = aTemp;
 	}
-	if (bottom < top) {
-		float aTemp = top;
-		top = bottom;
-		bottom = aTemp;
+	if (mBottom < mTop) {
+		float aTemp = mTop;
+		mTop = mBottom;
+		mBottom = aTemp;
 	}
 }
 
@@ -260,19 +260,19 @@ void Line::Init(float param_1, float param_2, float param_3, float param_4)
 	mUnk0xf8 = param_4;
 	mUnk0xe4 = mUnk0xf0 - mUnk0xec;
 	mUnk0xe8 = mUnk0xf8 - mUnk0xf4;
-	left = mUnk0xec;
-	right = mUnk0xf0;
-	top = mUnk0xf4;
-	bottom = mUnk0xf8;
+	mLeft = mUnk0xec;
+	mRight = mUnk0xf0;
+	mTop = mUnk0xf4;
+	mBottom = mUnk0xf8;
 	if (mUnk0xf0 < mUnk0xec) {
-		float aTemp = left;
-		left = right;
-		right = aTemp;
+		float aTemp = mLeft;
+		mLeft = mRight;
+		mRight = aTemp;
 	}
-	if (bottom < top) {
-		float aTemp = top;
-		top = bottom;
-		bottom = aTemp;
+	if (mBottom < mTop) {
+		float aTemp = mTop;
+		mTop = mBottom;
+		mBottom = aTemp;
 	}
 	if (fabs(mUnk0xf4 - mUnk0xf8) > fabs(mUnk0xec - mUnk0xf0)) {
 		mUnk0x110 = true;
@@ -423,9 +423,9 @@ bool Line::CheckEdgeTimeCollision(
 		SexyVector2 anEdgePoint = *param_1 - aNormal * param_3;
 		bool isOnEdge;
 		if (!mUnk0x110)
-			isOnEdge = left <= anEdgePoint.x && anEdgePoint.x <= right;
+			isOnEdge = mLeft <= anEdgePoint.x && anEdgePoint.x <= mRight;
 		else
-			isOnEdge = top <= anEdgePoint.y && anEdgePoint.y <= bottom;
+			isOnEdge = mTop <= anEdgePoint.y && anEdgePoint.y <= mBottom;
 
 		if (!isOnEdge || param_3 < fabs(param_1->Dot(aNormal) + anOffset))
 			return false;
@@ -447,9 +447,9 @@ bool Line::CheckEdgeTimeCollision(
 	SexyVector2 anEdgePoint = aCenter - aNormal * param_3;
 	bool isOnEdge;
 	if (!mUnk0x110)
-		isOnEdge = left <= anEdgePoint.x && anEdgePoint.x <= right;
+		isOnEdge = mLeft <= anEdgePoint.x && anEdgePoint.x <= mRight;
 	else
-		isOnEdge = top <= anEdgePoint.y && anEdgePoint.y <= bottom;
+		isOnEdge = mTop <= anEdgePoint.y && anEdgePoint.y <= mBottom;
 	if (!isOnEdge)
 		return false;
 
@@ -521,16 +521,16 @@ bool Line::CheckPenetration(
 	SexyVector2 anIntersection(0.0f, 0.0f);
 	if (!mUnk0x110)
 	{
-		if (param_1->x + param_2 < left)
+		if (param_1->x + param_2 < mLeft)
 			return false;
-		if (right < param_1->x - param_2)
+		if (mRight < param_1->x - param_2)
 			return false;
 	}
 	else
 	{
-		if (param_2 + param_1->y < top)
+		if (param_2 + param_1->y < mTop)
 			return false;
-		if (bottom < param_1->y - param_2)
+		if (mBottom < param_1->y - param_2)
 			return false;
 	}
 
@@ -593,10 +593,10 @@ bool Line::CheckCollision(
 	bool param_8
 )
 {
-	if (left - 20.0f <= param_1->x + param_3 &&
-		param_1->x - param_3 <= right + 20.0f &&
-		top - 20.0f <= param_1->y + param_3 &&
-		param_1->y - param_3 <= bottom + 20.0f)
+	if (mLeft - 20.0f <= param_1->x + param_3 &&
+		param_1->x - param_3 <= mRight + 20.0f &&
+		mTop - 20.0f <= param_1->y + param_3 &&
+		param_1->y - param_3 <= mBottom + 20.0f)
 	{
 		if (CheckPenetration(param_1, param_3, param_5, param_6, param_7))
 		{
@@ -626,8 +626,8 @@ bool Line::CheckCollision(
 // FUNCTION: POPCAPGAME1 0x00478ac0
 float Line::GetDistanceFromPoint(float param_1, float param_2)
 {
-	if ((mUnk0x110 && top <= param_2 && param_2 <= bottom) ||
-		(!mUnk0x110 && left <= param_1 && param_1 <= right)) {
+	if ((mUnk0x110 && mTop <= param_2 && param_2 <= mBottom) ||
+		(!mUnk0x110 && mLeft <= param_1 && param_1 <= mRight)) {
 		return fabs(param_2 * mUnk0x108 + mUnk0x104 * param_1 + mUnk0x10c);
 	}
 

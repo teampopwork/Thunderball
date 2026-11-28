@@ -89,8 +89,8 @@ void DebugMgr::UpdateMouseBall()
 			mMouseOffsetX;
 		float targetY = (float)(gSexyApp->mWidgetManager->mLastMouseY - mBoard->mUnk0x1ac) +
 			mMouseOffsetY;
-		float velocityX = targetX - mMouseBall->centerX;
-		float velocityY = targetY - mMouseBall->centerY;
+		float velocityX = targetX - mMouseBall->mCenterX;
+		float velocityY = targetY - mMouseBall->mCenterY;
 		float magnitude = sqrtf(velocityX * velocityX + velocityY * velocityY);
 		float maxVelocity = ModVal(
 			0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\DebugMgr.cpp82,148", 10.0f);
@@ -118,10 +118,10 @@ Ball* DebugMgr::GetBallAt(float param_1, float param_2)
 		 it != mBoard->mUnk0x19c.end(); ++it) {
 		Ball* ball = *it;
 		if (!ball->mUnk0x140) {
-			float dx = param_1 - ball->centerX;
-			float dy = param_2 - ball->centerY;
+			float dx = param_1 - ball->mCenterX;
+			float dy = param_2 - ball->mCenterY;
 			float distance = dx * dx + dy * dy;
-			int radius = (int)(ball->radius + 0.5);
+			int radius = (int)(ball->mRadius + 0.5);
 			if (radius < 20) {
 				radius = 20;
 			}
@@ -185,8 +185,8 @@ bool DebugMgr::MouseDown(int theX, int theY, int theClickCount)
 		theClickCount > 0 && mUnk0x4) {
 		SetMouseBall(GetBallAt((float)theX, (float)theY));
 		if (mMouseBall != NULL) {
-			mMouseOffsetX = mMouseBall->centerX - (float)theX;
-			mMouseOffsetY = mMouseBall->centerY - (float)theY;
+			mMouseOffsetX = mMouseBall->mCenterX - (float)theX;
+			mMouseOffsetY = mMouseBall->mCenterY - (float)theY;
 		}
 		return true;
 	}
