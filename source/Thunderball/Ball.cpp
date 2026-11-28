@@ -243,32 +243,32 @@ int Ball::GetClass()
 }
 
 // FUNCTION: POPCAPGAME1 0x00474e60
-void Ball::SetPos(float x, float y)
+void Ball::SetPos(float theX, float theY)
 {
-    mCenterX = x;
-    mCenterY = y;
-    mLeft = x - mRadius;
-    mRight = mRadius + x;
-    mTop = y - mRadius;
-    mBottom = mRadius + y;
+    mCenterX = theX;
+    mCenterY = theY;
+    mLeft = theX - mRadius;
+    mRight = mRadius + theX;
+    mTop = theY - mRadius;
+    mBottom = mRadius + theY;
 }
 
 // FUNCTION: POPCAPGAME1 0x00474eb0
-void Ball::Translate(float dx, float dy)
+void Ball::Translate(float theDx, float theDy)
 {
-    mCenterX += dx;
-    mCenterY += dy;
-    mLeft += dx;
-    mRight += dx;
-    mTop += dy;
-    mBottom += dy;
+    mCenterX += theDx;
+    mCenterY += theDy;
+    mLeft += theDx;
+    mRight += theDx;
+    mTop += theDy;
+    mBottom += theDy;
 }
 
 // FUNCTION: POPCAPGAME1 0x00475600
-void Ball::SetVelocity(float vx, float vy)
+void Ball::SetVelocity(float theVx, float theVy)
 {
-    mVelocityX = vx;
-    mVelocityY = vy;
+    mVelocityX = theVx;
+    mVelocityY = theVy;
 }
 
 // FUNCTION: POPCAPGAME1 0x0047a450
@@ -627,10 +627,10 @@ void Ball::SetFireballRadius()
 }
 
 // FUNCTION: POPCAPGAME1 0x004770d0
-void Ball::SetFireball(bool fireball)
+void Ball::SetFireball(bool theIsFireball)
 {
-    mIsFireball = fireball;
-    if (fireball) {
+    mIsFireball = theIsFireball;
+    if (theIsFireball) {
         SetFireballRadius();
         StartFireballSound();
     } else {
