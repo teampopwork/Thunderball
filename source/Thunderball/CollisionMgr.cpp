@@ -77,27 +77,27 @@ void CollisionMgr::SortEndPoints(std::vector<EndPoint>* param_1)
 				PhysObj* aPhysObj1 = aEndPoint2.mObject;
 				PhysObj* aPhysObj2 = aEndPoint1.mObject;
 
-				if (aPhysObj1->type0x10 == 2 && aPhysObj2->type0x10 == 2) {
+				if (aPhysObj1->mPhysType == 2 && aPhysObj2->mPhysType == 2) {
 					if (aPhysObj1->mCurSortId < aPhysObj2->mCurSortId) {
 						mCollisions.erase(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(aPhysObj1, aPhysObj2));
 					}
 					else {
 						mCollisions.erase(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(aPhysObj2, aPhysObj1));
 					}
-				} else if (aPhysObj1->type0x10 == 2) {
+				} else if (aPhysObj1->mPhysType == 2) {
 					mCollisions.erase(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(aPhysObj1, aPhysObj2));
-				} else if (aPhysObj2->type0x10 == 2) {
+				} else if (aPhysObj2->mPhysType == 2) {
 					mCollisions.erase(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(aPhysObj2, aPhysObj1));
 				}
 			} else if (aEndPoint2.mValue2 && !aEndPoint1.mValue2) {
 				PhysObj* aPhysObj1 = aEndPoint2.mObject;
 				PhysObj* aPhysObj2 = aEndPoint1.mObject;
 
-				Ball* aBall = (aPhysObj1->type0x10 == 2) ? static_cast<Ball*>(aPhysObj1) : NULL;
-                PhysObj* aOtherPhysObj = (aPhysObj1->type0x10 == 2) ? aPhysObj2 : aPhysObj1;
+				Ball* aBall = (aPhysObj1->mPhysType == 2) ? static_cast<Ball*>(aPhysObj1) : NULL;
+                PhysObj* aOtherPhysObj = (aPhysObj1->mPhysType == 2) ? aPhysObj2 : aPhysObj1;
 
                 if (aBall != NULL && aBall->FUN_004326e0(aOtherPhysObj)) {
-                    if (aPhysObj1->type0x10 == 2 && aPhysObj2->type0x10 == 2) {
+                    if (aPhysObj1->mPhysType == 2 && aPhysObj2->mPhysType == 2) {
                         if (aPhysObj1->mCurSortId < aPhysObj2->mCurSortId) {
                             mCollisions.insert(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(aPhysObj1, aPhysObj2));
                         } else {
@@ -159,9 +159,9 @@ void CollisionMgr::AddObj(PhysObj* param_1)
 	for (std::vector<EndPoint>::iterator anItr = mObjects1.begin(); anItr != mObjects1.end(); ++anItr) {
 		if (anItr->mObject != NULL) {
 			PhysObj* aPhysObj = anItr->mObject;
-			if (param_1->type0x10 == 2) {
+			if (param_1->mPhysType == 2) {
 				if (
-					aPhysObj->type0x10 != 2 ||
+					aPhysObj->mPhysType != 2 ||
 					(
 						static_cast<Ball*>(aPhysObj)->mUnk0x163 &&
 						static_cast<Ball*>(param_1)->mUnk0x163 &&
@@ -169,7 +169,7 @@ void CollisionMgr::AddObj(PhysObj* param_1)
 					)
 				) {
 					std::vector<std::pair<PhysObj*, PhysObj*>>::value_type aPair;
-					if (aPhysObj->type0x10 == 2) {
+					if (aPhysObj->mPhysType == 2) {
 						if (param_1->mCurSortId < aPhysObj->mCurSortId) {
 							aPair.first = param_1;
 							aPair.second = aPhysObj;
@@ -186,21 +186,21 @@ void CollisionMgr::AddObj(PhysObj* param_1)
 					mCollisions.insert(aPair);
 				}
 			}
-			else if (aPhysObj->type0x10 == 2 && param_1->FUN_004326e0(aPhysObj)) {
+			else if (aPhysObj->mPhysType == 2 && param_1->FUN_004326e0(aPhysObj)) {
 				mCollisions.insert(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(param_1, aPhysObj));
 			}
 		}
 	}
 
-	AddObj(param_1, param_1->left, param_1->top, &mObjects1);
-	AddObj(param_1, param_1->top, param_1->bottom, &mObjects2);
+	AddObj(param_1, param_1->mLeft, param_1->mTop, &mObjects1);
+	AddObj(param_1, param_1->mTop, param_1->mBottom, &mObjects2);
 }
 
 // FUNCTION: POPCAPGAME1 0x0045ad30
 void CollisionMgr::NotifyCollision(PhysObj* param_1, PhysObj* param_2)
 {
-	if (param_1->type0x10 == 2 || param_2->type0x10 == 2) {
-		if (param_1->type0x10 == 2) {
+	if (param_1->mPhysType == 2 || param_2->mPhysType == 2) {
+		if (param_1->mPhysType == 2) {
 			mUnk0x48.push_back(std::vector<std::pair<PhysObj*, PhysObj*>>::value_type(param_1, param_2));
 		}
 		else {
@@ -239,7 +239,7 @@ void CollisionMgr::Update(bool param_1)
 			continue;
 		}
 
-		switch (aPhysObj2->type0x10) {
+		switch (aPhysObj2->mPhysType) {
 		case 1:
 			static_cast<Hole*>(aPhysObj2)->CheckCollision(aBall);
 			break;

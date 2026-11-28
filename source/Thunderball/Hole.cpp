@@ -16,7 +16,7 @@ Hole::Hole()
     mUnk0xf8 = 0.0f;
     mUnk0xfc = 0.0f;
     mUnk0x100 = 0.0f;
-    type0x10 = 1;
+    mPhysType = 1;
     mUnk0xec = 0;
     mUnk0x10c = false;
     mUnk0xf0 = 0;
@@ -131,10 +131,10 @@ int Hole::GetClass()
 void Hole::EditDrawOutline(Graphics* g)
 {
 	g->DrawRect(
-		(int)(left - 3.0),
-		(int)(top - 3.0),
-		(int)(right - left + 6.0),
-		(int)(bottom - top + 6.0));
+		(int)(mLeft - 3.0),
+		(int)(mTop - 3.0),
+		(int)(mRight - mLeft + 6.0),
+		(int)(mBottom - mTop + 6.0));
 	if (mUnk0xe4 != NULL) {
 		g->DrawLine(
 			(int)mUnk0xf4,
@@ -155,10 +155,10 @@ void Hole::Translate(float theDx, float theDy)
 {
 	mUnk0xf4 += theDx;
 	mUnk0xf8 += theDy;
-	left += theDx;
-	right += theDx;
-	top += theDy;
-	bottom += theDy;
+	mLeft += theDx;
+	mRight += theDx;
+	mTop += theDy;
+	mBottom += theDy;
 }
 
 // FUNCTION: POPCAPGAME1 0x00475600
@@ -207,10 +207,10 @@ void Hole::SetSize(int theWidth, int theHeight)
 	float aHalfHeight = (float)theHeight * 0.5;
 	mUnk0x104 = theWidth;
 	mUnk0x108 = theHeight;
-	left = mUnk0xf4 - aHalfWidth;
-	right = aHalfWidth + mUnk0xf4;
-	top = mUnk0xf8 - aHalfHeight;
-	bottom = aHalfHeight + mUnk0xf8;
+	mLeft = mUnk0xf4 - aHalfWidth;
+	mRight = aHalfWidth + mUnk0xf4;
+	mTop = mUnk0xf8 - aHalfHeight;
+	mBottom = aHalfHeight + mUnk0xf8;
 }
 
 // FUNCTION: POPCAPGAME1 0x004755f0
@@ -226,8 +226,8 @@ bool Hole::CheckCollision(Ball* theBall)
 	float aCenterY = mUnk0xf8;
 	float aHalfWidth = (float)mUnk0x104 * 0.5f;
 	float aHalfHeight = (float)mUnk0x108 * 0.5f;
-	float aBallX = theBall->centerX;
-	float aBallY = theBall->centerY;
+	float aBallX = theBall->mCenterX;
+	float aBallY = theBall->mCenterY;
 
 	if (aBallX < aCenterX - aHalfWidth ||
 		aBallX > aCenterX + aHalfWidth ||

@@ -22,18 +22,18 @@ public:
 
     int mUnk0xe4; // +0xe4
     int mUnk0xe8; // +0xe8
-    float centerX; // +0xec
-    float centerY; // +0xf0
+    float mCenterX; // +0xec
+    float mCenterY; // +0xf0
     float mUnk0xf4; // +0xf4
     float mUnk0xf8; // +0xf8
-    float velocityX; // +0xfc
-    float velocityY; // +0x100
+    float mVelocityX; // +0xfc
+    float mVelocityY; // +0x100
     float mUnk0x104; // +0x104
     float mUnk0x108; // +0x108
     SexyVector2 mUnk0x10c[5];
     float mUnk0x134; // +0x134
     float mUnk0x138; // +0x138
-    float radius; // +0x13c
+    float mRadius; // +0x13c
     bool mUnk0x140; // +0x140
     bool mUnk0x141; // +0x141
     bool mUnk0x142; // +0x142
@@ -48,7 +48,7 @@ public:
     int mUnk0x158; // +0x158
     SmartPtr<PhysObj> mUnk0x15c; // +0x15c
     bool mUnk0x160; // +0x160
-    bool isFireball; // +0x161
+    bool mIsFireball; // +0x161
     bool mUnk0x162; // +0x162
     bool mUnk0x163; // +0x163
     bool mUnk0x164; // +0x164
