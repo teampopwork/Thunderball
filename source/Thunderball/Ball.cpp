@@ -25,7 +25,7 @@ Ball::Ball(bool param_1)
     mUnk0xe8 = mCurSortId;
     mUnk0x140 = param_1;
     mUnk0xe4 = 0;
-    mPhysType = (param_1 != 0 ? 3 : 2);
+    mPhysType = (param_1 != 0 ? PHYS_3 : PHYS_BALL);
     mRadius = mDefRadius;
     mUnk0x14c = 0;
     mUnk0x150 = 0;
@@ -69,7 +69,7 @@ Ball::~Ball()
 // FUNCTION: POPCAPGAME1 0x00480400
 bool Ball::EditGetSetValHook(std::string& param_1, bool param_2)
 {
-	if (mPhysType == 2) 
+	if (mPhysType == PHYS_BALL) 
     {
         if (EditKeyPrefix(param_1, "mover_")) 
         {
@@ -144,7 +144,7 @@ void Ball::SyncState(DataSync& theSync)
         theSync.SyncFloat(mCenterY);
     }
     theSync.SyncFloat(mRadius);
-    if (mPhysType == 2) {
+    if (mPhysType == PHYS_BALL) {
         theSync.SyncFloat(mUnk0xf4);
         theSync.SyncFloat(mUnk0xf8);
         theSync.SyncFloat(mVelocityX);
@@ -398,7 +398,7 @@ void Ball::UpdateSlowMo(float param_1)
 // FUNCTION: POPCAPGAME1 0x0047b0c0
 void Ball::Draw(Graphics* g)
 {
-    if (mPhysType != 3) {
+    if (mPhysType != PHYS_3) {
         if (!mUnk0x18c) {
             float local_c;
             float local_8;
@@ -475,7 +475,7 @@ void Ball::Draw(Graphics* g)
 // FUNCTION: POPCAPGAME1 0x004838f0
 void Ball::DrawShadow(Graphics* g)
 {
-    if (mPhysType == 3) {
+    if (mPhysType == PHYS_3) {
         Rect aRect;
         aRect.mHeight = IMAGE_PEGSHADOW->mHeight;
         aRect.mWidth = IMAGE_PEGSHADOW->mWidth;
@@ -550,7 +550,7 @@ float Ball::GetYPos()
 bool Ball::IsCollidableWith(PhysObj* param_1)
 {
 	if (!mUnk0x18c) {
-        if (!mUnk0x140 || param_1->mPhysType != 2) {
+        if (!mUnk0x140 || param_1->mPhysType != PHYS_BALL) {
             if (mUnk0x24 && param_1->mUnk0x24) {
                 return true;
             }
@@ -723,11 +723,11 @@ bool Ball::CheckCollision(PhysObj* param_1, float param_2, float param_3)
     SexyVector2 local_2c = SexyVector2(0.0f, 0.0f);
     SexyVector2 local_34 = SexyVector2(0.0f, 0.0f);
     param_3 += mRadius;
-    if (param_1->mPhysType == 5) {
+    if (param_1->mPhysType == PHYS_POLY) {
         if (((Poly*)param_1)->CheckCollision(&local_1c, &local_14, param_3, &param_2, &local_c, &local_20, &local_34, &local_2c)) {
             return true;
         }
-    } else if (param_1->mPhysType == 3) {
+    } else if (param_1->mPhysType == PHYS_3) {
         if (((Ball*)param_1)->CheckCollision(&local_1c, &local_14, param_3, &param_2, &local_c)) {
             return true;
         }
@@ -1031,7 +1031,7 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 		{
 			PhysObj* anObject = (*param_1)[i];
 			bool didHit = false;
-			if (anObject->mPhysType == 4)
+			if (anObject->mPhysType == PHYS_LINE)
 			{
 				didHit = ((Line*) anObject)->CheckCollision(
 					&aPosition, &aVelocity, mRadius, &aHitTime,
@@ -1039,13 +1039,13 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 				if (didHit)
 					anAngularVelocity = SexyVector2(0.0f, 0.0f);
 			}
-			else if (anObject->mPhysType == 5)
+			else if (anObject->mPhysType == PHYS_POLY)
 			{
 				didHit = ((Poly*) anObject)->CheckCollision(
 					&aPosition, &aVelocity, mRadius, &aHitTime,
 					&aHitPoint, &aHitNormal, &aHitVelocity, &anAngularVelocity);
 			}
-			else if (anObject->mPhysType == 3)
+			else if (anObject->mPhysType == PHYS_3)
 			{
 				didHit = ((Ball*) anObject)->CheckCollision(
 					&aPosition, &aVelocity, mRadius, &aHitTime, &aHitPoint);
@@ -1066,7 +1066,7 @@ bool Ball::DoCollideUpdate(std::vector<PhysObj*>* param_1, SexyVector2* param_2)
 			if (param_2 != NULL && anIteration == 0)
 				*param_2 = aHitPoint;
 
-			if (aHitObject->mPhysType == 3)
+			if (aHitObject->mPhysType == PHYS_3)
 			{
 				SetPos(aHitPoint.x, aHitPoint.y);
 				DoBallCollision((Ball*) aHitObject);

@@ -36,7 +36,7 @@ void* Sexy::PhysObj::mNotifyCollisionData = NULL;
 // FUNCTION: POPCAPGAME1 0x00480660
 PhysObj::PhysObj()
 {
-	mPhysType = 0;
+	mPhysType = PHYS_NONE;
 	mUnk0x24 = true;
 	mUnk0x25 = true;
 	mUnk0x26 = true;
@@ -242,7 +242,7 @@ uint PhysObj::GetTypeFlags()
 		uVar3 = 0x1000;
 	}
 
-	if (mPhysType == 2 || mPhysType == 3) {
+	if (mPhysType == PHYS_BALL || mPhysType == PHYS_3) {
 		uVar3 |= 2;
 	}
 	else {

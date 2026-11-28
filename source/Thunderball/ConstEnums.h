@@ -55,6 +55,16 @@ enum EffectType {
 	EFFECT_33 = 33
 };
 
+enum PhysObjType {
+	PHYS_NONE = 0,
+	PHYS_HOLE = 1,
+	PHYS_BALL = 2,
+	// Special ball?? Maybe the magic hat on a ball?
+	PHYS_3 = 3,
+	PHYS_LINE = 4,
+	PHYS_POLY = 5
+};
+
 } // namespace Sexy
 
 #endif // __CONSTENUMS_H__
