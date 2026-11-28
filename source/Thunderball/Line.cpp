@@ -51,7 +51,7 @@ Line::Line()
 	mUnk0x108 = 0.0f;
 	mUnk0xfc = 0.0f;
 	mUnk0x100 = 0.0f;
-	mPhysType = 4;
+	mPhysType = PHYS_LINE;
 	mUnk0x111 = false;
 }
 
@@ -62,7 +62,7 @@ Line::Line(float param_1, float param_2, float param_3, float param_4)
 	mUnk0x108 = 0.0f;
 	mUnk0xfc = 0.0f;
 	mUnk0x100 = 0.0f;
-	mPhysType = 4;
+	mPhysType = PHYS_LINE;
 	mUnk0x111 = false;
 	Init(param_1, param_2, param_3, param_4);
 }
