@@ -6069,6 +6069,15 @@ StringVector SexyAppBase::GetStringVector(const std::string& theId)
 		return StringVector();
 }
 
+// TEMPLATE: POPCAPGAME1 0x0052dde0
+// std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > >::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > >(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, class std::basic_string<wchar_t, struct std::char_traits<wchar_t>, class std::allocator<wchar_t>> const &)
+
+// TEMPLATE: POPCAPGAME1 0x005351d0	
+// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >,0> >::insert
+
+// TEMPLATE: POPCAPGAME1 0x00501800
+// std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >::assign(class std::basic_string<wchar_t, struct std::char_traits<wchar_t>, class std::allocator<wchar_t>> const &, unsigned int, unsigned int)
+
 // FUNCTION: POPCAPGAME1 0x00535880
 void SexyAppBase::SetString(const std::string& theId, const std::wstring& theValue)
 {
