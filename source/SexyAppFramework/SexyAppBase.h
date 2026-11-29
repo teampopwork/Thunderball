@@ -298,6 +298,7 @@ public:
 	bool					mEnableMaximizeButton; // +0x5ad
 	bool					mCtrlDown; // +0x5ae
 	bool					mAltDown; // +0x5af
+	bool					mUnk0x5b0; // +0x5b0
 	
 	int						mSyncRefreshRate; // +0x5b4
 	bool					mVSyncUpdates; // +0x5b8
@@ -314,6 +315,7 @@ public:
 	DWORD					mRecommendedVidMemory3D; // +0x5d4
 
 	bool					mWidescreenAware; // +0x5d8
+	bool					mUnk0x5d9; // +0x5d9
 	Rect					mScreenBounds;
 	bool					mEnableWindowAspect; // +0x5ec
 	Ratio					mWindowAspect; // +0x5f0

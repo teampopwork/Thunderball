@@ -13,7 +13,7 @@ class BetaSupport;
 class SexyApp : public SexyAppBase
 {
 public: 
-        char padding[0x118];        
+        char padding[0x110];        
 
 public:
         virtual void                    UpdateFrames();
