@@ -134,61 +134,61 @@ public:
 	std::string				mRegKey;
 	std::string				mChangeDirTo;
 	
-	int						mRelaxUpdateBacklogCount; // app doesn't try to catch up for this many frames
-	int						mPreferredX;
-	int						mPreferredY;
-	int						mWidth;
-	int						mHeight;
-	int						mFullscreenBits;
-	double					mMusicVolume;
-	double					mSfxVolume;
-	double					mDemoMusicVolume;
-	double					mDemoSfxVolume;
-	bool					mNoSoundNeeded;
-	bool					mWantFMod;
-	bool					mCmdLineParsed;
-	bool					mSkipSignatureChecks;
-	bool					mStandardWordWrap;
-	bool					mbAllowExtendedChars;
+	int						mRelaxUpdateBacklogCount; // +0xb4, app doesn't try to catch up for this many frames
+	int						mPreferredX; // +0xb8
+	int						mPreferredY; // +0xbc
+	int						mWidth; // +0xc0
+	int						mHeight; // +0xc4
+	int						mFullscreenBits; // +0xc8
+	double					mMusicVolume; // +0xd0
+	double					mSfxVolume; // +0xd8
+	double					mDemoMusicVolume; // +0xe0
+	double					mDemoSfxVolume; // +0xe8
+	bool					mNoSoundNeeded; // +0xf0
+	bool					mWantFMod; // +0xf1
+	bool					mCmdLineParsed; // +0xf2
+	bool					mSkipSignatureChecks; // +0xf3
+	bool					mStandardWordWrap; // +0xf4
+	bool					mbAllowExtendedChars; // +0xf5
 
 	HANDLE					mMutex;
 	bool					mOnlyAllowOneCopyToRun;
 	UINT					mNotifyGameMessage;
 	CritSect				mCritSect;	
 	bool					mBetaValidate;
-	uchar					mAdd8BitMaxTable[512];
-	WidgetManager*			mWidgetManager;
+	uchar					mAdd8BitMaxTable[512]; // +0x11d
+	WidgetManager*			mWidgetManager; // +0x320
 	DialogMap				mDialogMap;
 	DialogList				mDialogList;
-	DWORD					mPrimaryThreadId;
+	DWORD					mPrimaryThreadId; // +0x33c
 	bool					mSEHOccured;
 	bool					mShutdown;
 	bool					mExitToTop;
-	bool					mIsWindowed;
-	bool					mIsPhysWindowed;
-	bool					mFullScreenWindow; // uses ChangeDisplaySettings to run fullscreen with mIsWindowed true
-	bool					mForceFullscreen;
-	bool					mForceWindowed;	
-	bool					mInitialized;	
-	bool					mProcessInTimer;
+	bool					mIsWindowed; // +0x343
+	bool					mIsPhysWindowed; // +0x344
+	bool					mFullScreenWindow; // +0x345, uses ChangeDisplaySettings to run fullscreen with mIsWindowed true
+	bool					mForceFullscreen; // +0x346
+	bool					mForceWindowed;	// +0x347
+	bool					mInitialized; // +0x348
+	bool					mProcessInTimer; // +0x349
 	DWORD					mTimeLoaded;
-	HWND					mHWnd;
-	HWND					mInvisHWnd;
-	bool					mIsScreenSaver;
-	bool					mAllowMonitorPowersave;
+	HWND					mHWnd; // +0x350
+	HWND					mInvisHWnd; // +0x354
+	bool					mIsScreenSaver; // +0x358
+	bool					mAllowMonitorPowersave; // +0x359
 	WindowsMessageList		mDeferredMessages;
 	bool					mNoDefer;	
-	bool					mFullScreenPageFlip;	
-	bool					mTabletPC;
-	DDInterface*			mDDInterface;
-	bool					mAlphaDisabled;
-	MusicInterface*			mMusicInterface;	
-	bool					mReadFromRegistry;
+	bool					mFullScreenPageFlip; // +0x369
+	bool					mTabletPC; // +0x36a
+	DDInterface*			mDDInterface; // +0x36c
+	bool					mAlphaDisabled; // +0x370
+	MusicInterface*			mMusicInterface; // +0x374
+	bool					mReadFromRegistry; // +0x378
 	std::string				mRegisterLink;
 	std::string				mProductVersion;	
-	Image*					mCursorImages[NUM_CURSORS];
-	HCURSOR					mOverrideCursor;
-	bool					mIsOpeningURL;
+	Image*					mCursorImages[NUM_CURSORS]; // +0x3b4
+	HCURSOR					mOverrideCursor; // +0x3e8
+	bool					mIsOpeningURL; // +0x3ec
 	bool					mShutdownOnURLOpen;
 	std::string				mOpeningURL;
 	DWORD					mOpeningURLTime;
@@ -196,140 +196,140 @@ public:
 	DWORD					mLastBigDelayTime;	
 	double					mUnmutedMusicVolume;
 	double					mUnmutedSfxVolume;	
-	int						mMuteCount;
-	int						mAutoMuteCount;
-	bool					mDemoMute;
-	bool					mMuteOnLostFocus;
+	int						mMuteCount; // +0x428
+	int						mAutoMuteCount; // +0x42c
+	bool					mDemoMute; // +0x430
+	bool					mMuteOnLostFocus; // +0x431
 	MemoryImageSet			mMemoryImageSet;
 	SharedImageMap			mSharedImageMap;
-	bool					mCleanupSharedImages;
+	bool					mCleanupSharedImages; // +0x44c
 	
-	int						mNonDrawCount;
-	int						mFrameTime;
+	int						mNonDrawCount; // +0x450
+	int						mFrameTime; // +0x454
 
-	bool					mIsDrawing;
-	bool					mLastDrawWasEmpty;
-	bool					mHasPendingDraw;
+	bool					mIsDrawing; // +0x458
+	bool					mLastDrawWasEmpty; // +0x459
+	bool					mHasPendingDraw; // +0x45a
 	double					mPendingUpdatesAcc;
-	double					mUpdateFTimeAcc;
-	DWORD					mLastTimeCheck;
+	double					mUpdateFTimeAcc; 
+	DWORD					mLastTimeCheck; // +0x470
 	DWORD					mLastTime;
 	DWORD					mLastUserInputTick;
 
-	int						mSleepCount;
-	int						mDrawCount;
-	int						mUpdateCount;
-	int						mUpdateAppState;
-	int						mUpdateAppDepth;
-	double					mUpdateMultiplier;		
-	bool					mPaused;
-	int						mFastForwardToUpdateNum;
-	bool					mFastForwardToMarker;
-	bool					mFastForwardStep;
-	DWORD					mLastDrawTick;
-	DWORD					mNextDrawTick;
-	int						mStepMode;  // 0 = off, 1 = step, 2 = waiting for step
+	int						mSleepCount; // +0x47c
+	int						mDrawCount; // +0x480
+	int						mUpdateCount; // +0x484
+	int						mUpdateAppState; // +0x488
+	int						mUpdateAppDepth; // +0x48c
+	double					mUpdateMultiplier; // +0x4a0	
+	bool					mPaused; // +0x498
+	int						mFastForwardToUpdateNum; // +0x49c
+	bool					mFastForwardToMarker; // +0x4a0
+	bool					mFastForwardStep; // +0x4a1
+	DWORD					mLastDrawTick; // +0x4a4
+	DWORD					mNextDrawTick; // +0x4a8
+	int						mStepMode;  // +0x4ac, 0 = off, 1 = step, 2 = waiting for step
 
-	int						mCursorNum;
-	SoundManager*			mSoundManager;
+	int						mCursorNum; // +0x4b0
+	SoundManager*			mSoundManager; // +0x4b4
 	HCURSOR					mHandCursor;
 	HCURSOR					mDraggingCursor;
 	WidgetSafeDeleteList	mSafeDeleteList;
-	bool					mMouseIn;	
-	bool					mRunning;
-	bool					mActive;
-	bool					mMinimized;
-	bool					mPhysMinimized;
-	bool					mIsDisabled;
-	bool					mHasFocus;
-	int						mDrawTime;
-	ulong					mFPSStartTick;
-	int						mFPSFlipCount;
-	int						mFPSDirtyCount;
-	int						mFPSTime;
-	int						mFPSCount;
-	bool					mShowFPS;
-	int						mShowFPSMode;
-	int						mScreenBltTime;
-	bool					mAutoStartLoadingThread;
-	bool					mLoadingThreadStarted;
-	bool					mLoadingThreadCompleted;
-	bool					mLoaded;
-	bool					mYieldMainThread;
-	bool					mLoadingFailed;
-	bool					mCursorThreadRunning;
-	bool					mSysCursor;	
-	bool					mCustomCursorsEnabled;
-	bool					mCustomCursorDirty;	
-	bool					mLastShutdownWasGraceful;
-	bool					mIsWideWindow;
+	bool					mMouseIn; // +0x4cc
+	bool					mRunning; // +0x4cd
+	bool					mActive; // +0x4ce
+	bool					mMinimized; // +0x4cf
+	bool					mPhysMinimized; // +0x4d0
+	bool					mIsDisabled; // +0x4d1
+	bool					mHasFocus; // +0x4d2
+	int						mDrawTime; // +0x4d4
+	ulong					mFPSStartTick; // +0x4d8
+	int						mFPSFlipCount; // +0x4dc
+	int						mFPSDirtyCount; // +0x4e0
+	int						mFPSTime; // +0x4e4
+	int						mFPSCount; // +0x4e8
+	bool					mShowFPS; // +0x4ec
+	int						mShowFPSMode; // +0x4f0
+	int						mScreenBltTime; // +0x4f4
+	bool					mAutoStartLoadingThread; // +0x4f8
+	bool					mLoadingThreadStarted; // +0x4f9
+	bool					mLoadingThreadCompleted; // +0x4fa
+	bool					mLoaded; // +0x4fb
+	bool					mYieldMainThread;  // +0x4fc
+	bool					mLoadingFailed; // +0x4fd
+	bool					mCursorThreadRunning; // +0x4fe
+	bool					mSysCursor;	// +0x4ff
+	bool					mCustomCursorsEnabled; // +0x500
+	bool					mCustomCursorDirty;	 // +0x501
+	bool					mLastShutdownWasGraceful; // +0x502
+	bool					mIsWideWindow; // +0x503
 
-	bool					mUnk0x504;
-	bool					mUnk0x505;
+	bool					mUnk0x504; // +0x504
+	bool					mUnk0x505; // +0x505
 
 	int						mNumLoadingThreadTasks;
 	int						mCompletedLoadingThreadTasks;
 
 	// For recording/playback of program control
-	bool					mRecordingDemoBuffer;
-	bool					mPlayingDemoBuffer;
-	bool					mManualShutdown;
-	std::string			mDemoPrefix;
-	std::string			mDemoFileName;
+	bool					mRecordingDemoBuffer; // +0x510
+	bool					mPlayingDemoBuffer; // +0x511
+	bool					mManualShutdown; // +0x512
+	std::string			mDemoPrefix; // +0x514
+	std::string			mDemoFileName; // +0x530
 	Buffer					mDemoBuffer;
-	int						mDemoLength;
-	int						mLastDemoMouseX;
-	int						mLastDemoMouseY;
-	int						mLastDemoUpdateCnt;
-	bool					mDemoNeedsCommand;
+	int						mDemoLength; // +0x56c
+	int						mLastDemoMouseX; // +0x570
+	int						mLastDemoMouseY; // +0x574
+	int						mLastDemoUpdateCnt; // +0x578
+	bool					mDemoNeedsCommand; // +0x57c
 	bool					mDemoIsShortCmd;
-	int						mDemoCmdNum;
-	int						mDemoCmdOrder;
-	int						mDemoCmdBitPos;
-	bool					mDemoLoadingComplete;
+	int						mDemoCmdNum; // +0x580
+	int						mDemoCmdOrder; // +0x584
+	int						mDemoCmdBitPos; // +0x588
+	bool					mDemoLoadingComplete; // +0x58c
 	HandleToIntMap			mHandleToIntMap; // For waiting on handles
-	int						mCurHandleNum;
+	int						mCurHandleNum; // +0x59c
 
 	typedef std::pair<std::string, int> DemoMarker;
 	typedef std::list<DemoMarker> DemoMarkerList;
 	DemoMarkerList			mDemoMarkerList;
 
-	bool					mDebugKeysEnabled;
-	bool					mEnableMaximizeButton;
-	bool					mCtrlDown;
-	bool					mAltDown;
+	bool					mDebugKeysEnabled; // +0x5ac
+	bool					mEnableMaximizeButton; // +0x5ad
+	bool					mCtrlDown; // +0x5ae
+	bool					mAltDown; // +0x5af
 	
-	int						mSyncRefreshRate;
-	bool					mVSyncUpdates;
-	bool					mVSyncBroken;
-	int						mVSyncBrokenCount;
-	DWORD					mVSyncBrokenTestStartTick;
-	DWORD					mVSyncBrokenTestUpdates;
-	bool					mWaitForVSync;
-	bool					mSoftVSyncWait;
-	bool					mUserChanged3DSetting;
-	bool					mAutoEnable3D;
-	bool					mTest3D;
-	DWORD					mMinVidMemory3D;
-	DWORD					mRecommendedVidMemory3D;
+	int						mSyncRefreshRate; // +0x5b4
+	bool					mVSyncUpdates; // +0x5b8
+	bool					mVSyncBroken; // +0x5b9
+	int						mVSyncBrokenCount; // +0x5bc
+	DWORD					mVSyncBrokenTestStartTick; // +0x5c0
+	DWORD					mVSyncBrokenTestUpdates; // +0x5c4
+	bool					mWaitForVSync; // +0x5c8
+	bool					mSoftVSyncWait; // +0x5c9
+	bool					mUserChanged3DSetting; // +0x5ca
+	bool					mAutoEnable3D; // +0x5cb
+	bool					mTest3D; // +0x5cc
+	DWORD					mMinVidMemory3D; // +0x5d0
+	DWORD					mRecommendedVidMemory3D; // +0x5d4
 
-	bool					mWidescreenAware;
+	bool					mWidescreenAware; // +0x5d8
 	Rect					mScreenBounds;
-	bool					mEnableWindowAspect;
-	Ratio					mWindowAspect;
+	bool					mEnableWindowAspect; // +0x5ec
+	Ratio					mWindowAspect; // +0x5f0
 
 	StringWStringMap		mStringProperties;
 	StringBoolMap			mBoolProperties;
 	StringIntMap			mIntProperties;
 	StringDoubleMap			mDoubleProperties;
 	StringStringVectorMap	mStringVectorProperties;
-	ResourceManager*		mResourceManager;
+	ResourceManager*		mResourceManager; // +0x634
 
 #ifdef ZYLOM
 	uint					mZylomGameId;
 #endif
 
-	LONG					mOldWndProc;
+	LONG					mOldWndProc; // +0x638
 
 protected:	
 	void					RehupFocus();
