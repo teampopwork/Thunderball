@@ -1822,7 +1822,7 @@ void LogicMgr::ActivateFreeBall(bool param_1)
 			}
 			else if (anObj->mUnk0x5c == "freeball") {
 				anObj->SetActive(param_1);
-				if (anObj->mPhysType != 1) {
+				if (anObj->mPhysType != PHYS_HOLE) {
 					if (anObj->mUnk0x28) {
 						anObj->mUnk0x24 = false;
 					}
