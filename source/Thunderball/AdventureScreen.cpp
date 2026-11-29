@@ -192,8 +192,10 @@ void AdventureScreen::Draw(Graphics* g)
 	}
 
 	std::string adventureStr = StrFormat("Adventure Stage %d-%d", stage, level);
-	Color aColor = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp57,348", 0xaaffff));
-	g->SetColor(aColor);
+	{
+		Color aColor = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp57,348", 0xaaffff));
+		g->SetColor(aColor);
+	}
 
 	g->SetFont(GetFontById(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp58,349", 0x2f)));
 	WriteCenteredLine(g, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp59,350", 0x30), adventureStr);
