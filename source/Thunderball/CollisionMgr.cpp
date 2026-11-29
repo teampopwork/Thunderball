@@ -240,15 +240,15 @@ void CollisionMgr::Update(bool param_1)
 		}
 
 		switch (aPhysObj2->mPhysType) {
-		case 1:
+		case PHYS_HOLE:
 			static_cast<Hole*>(aPhysObj2)->CheckCollision(aBall);
 			break;
-		case 2:
+		case PHYS_BALL:
 			static_cast<Ball*>(aPhysObj2)->CheckBallCollision(aBall);
 			break;
-		case 3:
-		case 4:
-		case 5:
+		case PHYS_3:
+		case PHYS_LINE:
+		case PHYS_POLY:
 			mUnk0x38.push_back(aPhysObj2);
 			break;
 		default:
