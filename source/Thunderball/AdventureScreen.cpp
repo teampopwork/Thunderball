@@ -75,8 +75,7 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 		mContinueButton->mLabel = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp0,45", "Start");
 	}
 
-	std::string highscore = "_adventure";
-	mHighScores = mApp->mHighScoreMgr->GetScores(&highscore, false);
+	mHighScores = mApp->mHighScoreMgr->GetScores(&std::string("_adventure"), false);
 
 	AddWidget(mContinueButton);
 	AddWidget(mRestartButton);
@@ -109,8 +108,7 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 	if (stageInfo != NULL) {
 		LevelInfo* levelInfo = stageInfo->GetLevelInfo(dVar16);
 		if (levelInfo != 0) {
-			std::string fileName = GetFileName(levelInfo->mUnk0x14);
-			Image* image = reinterpret_cast<Image*>(mApp->GetImage("levels/" + fileName, true));
+			Image* image = reinterpret_cast<Image*>(mApp->GetImage("levels/" + GetFileName(levelInfo->mUnk0x14, true), true));
 			if (image != NULL) {
 				g.SetFastStretch(false);
 				Rect aRect1 = Rect(0, 0, image->mWidth, image->mHeight);
@@ -118,13 +116,14 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 				int local_58 = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp2,75", 0x2d);
 				int local_34 = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp3,76", 0x41);
 				int iVar10 = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp4,77", 0x5f);
-				Rect aRect2 = Rect(local_54, local_34, (mUnk0x98->mWidth - iVar10) - local_34, (mUnk0x98->mHeight - local_58) - local_54);
+				Rect aRect2 = Rect(local_54, local_34, (mUnk0x98->mWidth - local_58) - local_54, (mUnk0x98->mHeight - iVar10) - local_34);
 				if (ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp5,80", false)) {
-					g.DrawImage(image, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp6,83", 0) + (mWidth - image->mWidth) / 2, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp7,83", 0) + (mHeight - image->mHeight) / 2);
-				}
-				else {
 					g.DrawImage(image, aRect2, aRect1);
 				}
+				else {
+					g.DrawImage(image, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp6,83", 0) + (mWidth - image->mWidth) / 2, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp7,83", 0) + (mHeight - image->mHeight) / 2);
+				}
+				delete image;
 			}
 		}
 	}
@@ -136,8 +135,11 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 	mUnk0x9c = false;
 	if (mCurProfile != NULL) {
 		std::string name = mCurProfile->GetSavedGameName(mApp->mGameMode);
-		if (!name.empty()) {
-			mUnk0x9c = mApp->FileExists(name);
+		if (name.empty()) {
+			// Yep, this logic happens when the name is empty. Seems backwards.
+			if (mApp->FileExists(name)) {
+				mUnk0x9c = true;	
+			}
 		}
 	}
 
