@@ -28,6 +28,7 @@ HTTPTransfer::~HTTPTransfer()
 	}
 }
 
+// FUNCTION: POPCAPGAME1 0x00506bd0
 std::string HTTPTransfer::GetAbsURL(const std::string& theBaseURL, const std::string& theRelURL)
 {
 	std::string aURL;
