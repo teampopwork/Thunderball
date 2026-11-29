@@ -1790,21 +1790,10 @@ void Sexy::ReplaceImageById(ResourceManager* theManager, int theId, Image* theIm
 	*(Image**) gResources[theId] = theImage;
 }
 
-// These functions seem to be combined into one
-
-Image* Sexy::GetImageById(int theId)
+// FUNCTION: POPCAPGAME1 0x00403910
+void* Sexy::GetResourceById(int theId)
 {
-	return *(Image**) gResources[theId];
-}
-
-Font* Sexy::GetFontById(int theId)
-{
-	return *(Font**) gResources[theId];
-}
-
-int Sexy::GetSoundById(int theId)
-{
-	return *(int*) gResources[theId];
+	return *(void**) gResources[theId];
 }
 
 /*Image*& Sexy::GetImageRefById(int theId)
