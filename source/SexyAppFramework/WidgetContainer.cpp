@@ -267,7 +267,7 @@ void WidgetContainer::InsertWidgetHelper(const WidgetList::iterator &where, Widg
 }
 
 // TEMPLATE: POPCAPGAME1 0x004ff450
-// std::list<Sexy::Widget *,std::allocator<Sexy::Widget *> >::erase
+// std::list<Sexy::PreModalInfo,std::allocator<Sexy::PreModalInfo> >::erase
 
 // FUNCTION: POPCAPGAME1 0x00547580
 void WidgetContainer::BringToFront(Widget *theWidget)
@@ -307,9 +307,6 @@ void WidgetContainer::BringToBack(Widget *theWidget)
 	}
 }
 
-// TEMPLATE: POPCAPGAME1 0x4ff450
-// std::list<Sexy::Widget *,std::allocator<Sexy::Widget *> >::erase
-
 // FUNCTION: POPCAPGAME1 0x00547720
 void WidgetContainer::PutBehind(Widget *theWidget, Widget *theRefWidget)
 {
@@ -329,9 +326,6 @@ void WidgetContainer::PutBehind(Widget *theWidget, Widget *theRefWidget)
 		theWidget->OrderInManagerChanged();
 	}
 }
-
-// TEMPLATE: POPCAPGAME1 0x004ff450
-// std::list<Sexy::Widget *,std::allocator<Sexy::Widget *> >::erase
 
 // FUNCTION: POPCAPGAME1 0x00547820
 void WidgetContainer::PutInfront(Widget *theWidget, Widget *theRefWidget)

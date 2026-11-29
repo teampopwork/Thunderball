@@ -11,6 +11,7 @@ using namespace zylom::zylomso;
 using namespace Sexy;
 
 LPTOP_LEVEL_EXCEPTION_FILTER SEHCatcher::mPreviousFilter;
+// GLOBAL: POPCAPGAME1 0x00686768
 SexyAppBase*				SEHCatcher::mApp = NULL;
 HFONT						SEHCatcher::mDialogFont = NULL;
 HFONT						SEHCatcher::mBoldFont = NULL;
@@ -1448,4 +1449,3 @@ std::string SEHCatcher::GetSysInfo()
 
 	return aDebugDump;
 }	
-
