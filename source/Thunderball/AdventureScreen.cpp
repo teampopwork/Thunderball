@@ -225,14 +225,16 @@ void AdventureScreen::DrawOverlay(Graphics* g)
 // FUNCTION: POPCAPGAME1 0x004886a0
 void AdventureScreen::ButtonDepress(int theId)
 {
-	if (theId == 0) {
+	switch (theId) {
+	case 0:
 		StartGame();
-	}
-	else if (theId == 1) {
+		break;
+	case 1:
 		mApp->DoConfirmRestartAdventureDialog();
-	}
-	else if (theId == 2) {
+		break;
+	case 2:
 		mApp->ShowMainMenu();
+		break;
 	}
 }
 
