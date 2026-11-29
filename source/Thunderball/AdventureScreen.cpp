@@ -176,16 +176,16 @@ void AdventureScreen::Draw(Graphics* g)
 {
 	g->DrawImage(mUnk0x98, 0, 0);
 	int stage = mCurProfile->mUnk0x30 + 1;
-	if (stage < 0) {
-		stage = 0;
+	if (stage < 1) {
+		stage = 1;
 	}
 	else if (11 < stage) {
 		stage = 11;
 	}
 
 	int level = mCurProfile->mUnk0x34 + 1;
-	if (level < 0) {
-		level = 0;
+	if (level < 1) {
+		level = 1;
 	}
 	else if (5 < level) {
 		level = 5;
