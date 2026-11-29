@@ -227,7 +227,7 @@ SexyAppBase::SexyAppBase()
 	mIsDrawing = false;
 	mLastDrawWasEmpty = false;	
 	mLastTimeCheck = 0;
-	mUpdateMultiplier = 1;
+	mUpdateMultiplier = 1.0;
 	mPaused = false;
 	mFastForwardToUpdateNum = 0;
 	mFastForwardToMarker = false;
@@ -267,11 +267,14 @@ SexyAppBase::SexyAppBase()
 	mSkipSignatureChecks = false;	
 	mCtrlDown = false;
 	mAltDown = false;
+	mUnk0x5b0 = true;
 	mStepMode = 0;
 	mCleanupSharedImages = false;
 	mStandardWordWrap = true;
 	mbAllowExtendedChars = true;
 	mEnableMaximizeButton = false;
+	mUnk0x504 = true;
+	mUnk0x505 = false;
 
 	mMusicVolume = 0.85;
 	mSfxVolume = 0.85;
@@ -311,6 +314,7 @@ SexyAppBase::SexyAppBase()
 	mRecommendedVidMemory3D = 14;
 	mRelaxUpdateBacklogCount = 0;
 	mWidescreenAware = false;
+	mUnk0x5d9 = true;
 	mEnableWindowAspect = false;
 	mWindowAspect.Set(4, 3);
 	mIsWideWindow = false;
@@ -327,17 +331,12 @@ SexyAppBase::SexyAppBase()
 		mAdd8BitMaxTable[i] = 255;
 	
 	// Set default strings.  Init could read in overrides from partner.xml
-	SetString("DIALOG_BUTTON_OK",		L"OK");
-	SetString("DIALOG_BUTTON_CANCEL",	L"CANCEL");
-
-	SetString("UPDATE_CHECK_TITLE",		L"Update Check");
-	SetString("UPDATE_CHECK_BODY",		L"Checking if there are any updates available for this product ...");
-
-	SetString("UP_TO_DATE_TITLE",		L"Up to Date");	
-	SetString("UP_TO_DATE_BODY",		L"There are no updates available for this product at this time.");
-	SetString("NEW_VERSION_TITLE",		L"New Version");
-	SetString("NEW_VERSION_BODY",		L"There is an update available for this product.  Would you like to visit the web site to download it?");
-	
+	SetString("UPDATE_CHECK_TITLE",		L"U");
+	SetString("UPDATE_CHECK_BODY",		L"C");
+	SetString("UP_TO_DATE_TITLE",		L"U");
+	SetString("UP_TO_DATE_BODY",		L"T");
+	SetString("NEW_VERSION_TITLE",		L"N");
+	SetString("NEW_VERSION_BODY",		L"T");
 
 	mDemoPrefix = "sexyapp";
 	mDemoFileName = mDemoPrefix + ".dmo";
