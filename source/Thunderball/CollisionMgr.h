@@ -13,6 +13,16 @@ class Ball;
 class PhysObj;
 class SexyVector2;
 
+
+// Maybe this actually wants to be an std::pair instead.
+class CollisionPair {
+public:
+	PhysObj* first;
+	PhysObj* second;
+
+	CollisionPair(PhysObj* a, PhysObj* b);
+};
+
 class CollisionMgr {
 public:
 	struct EndPoint {
@@ -37,7 +47,7 @@ public:
 	float mUnk0x5C;
 	float mUnk0x60;
 	float mUnk0x64;
-	std::vector<int> mUnk0x68;
+	std::vector<PhysObj*> mUnk0x68;
 	bool mUnk0x78;
 
 	CollisionMgr();
