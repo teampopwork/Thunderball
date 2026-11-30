@@ -363,69 +363,69 @@ void AdventureScreen::DrawPersonalHighScores(Graphics* g, int theX, int theY)
 }
 
 // FUNCTION: POPCAPGAME1 0x004885a0
-static void DoDrawStatInner(Graphics* g, const SexyString& labelStr, const SexyString& rightStr, int leftX, int rightX, int y)
+static void DoDrawStatInner(Graphics* g, const SexyString& theLabelStr, const SexyString& theRightStr, int theLeftX, int theRightX, int theY)
 {
 	{
 		Color c = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp49,273", 0xffff00));
 		g->SetColor(c);
 	}
-	g->DrawString(labelStr, leftX, y);
+	g->DrawString(theLabelStr, theLeftX, theY);
 	g->SetColor(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp50,275", 0x88ff88));
-	g->DrawString(rightStr, rightX - g->GetFont()->StringWidth(rightStr), y);
+	g->DrawString(theRightStr, theRightX - g->GetFont()->StringWidth(theRightStr), theY);
 }
 
 // FUNCTION: POPCAPGAME1 0x004896b0
-static void DoDrawStat(Graphics* g, char* labelStr, int max, int stat, int leftX, int rightX, int y)
+static void DoDrawStat(Graphics* g, char* labelStr, int theMax, int theStat, int theLeftX, int theRightX, int theY)
 {
-	SexyString statStr = CommaSeperate(stat);
-	if (0 < max) {
-		statStr += StrFormat(" / %d", max);
+	SexyString statStr = CommaSeperate(theStat);
+	if (0 < theMax) {
+		statStr += StrFormat(" / %d", theMax);
 	}
-	DoDrawStatInner(g, labelStr, statStr, leftX, rightX, y);
+	DoDrawStatInner(g, labelStr, statStr, theLeftX, theRightX, theY);
 }
 
 // FUNCTION: POPCAPGAME1 0x004897c0
 void AdventureScreen::DrawStats(Graphics* g, int theX, int theY, bool is_current)
 {
-	int width = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp51,295", 0x118);
-	int titleX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp52,296", 0x8c);
-	char* title = "Your Current Stats";
+	int aWidth = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp51,295", 0x118);
+	int aTitleX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp52,296", 0x8c);
+	char* aTitle = "Your Current Stats";
 	if (!is_current) {
-		title = "Your All-Time Stats";
+		aTitle = "Your All-Time Stats";
 	}
-	DrawAdventureFrame(g, theX, theY, width, titleX, title);
+	DrawAdventureFrame(g, theX, theY, aWidth, aTitleX, aTitle);
 	theY += ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp53,301", 0x19);
 	g->SetFont(FONT_OVERLOAD12OUTLINE);
 
-	GameStats* stats = is_current ? &mCurProfile->mUnk0x12c : &mCurProfile->mUnk0x198;
-	int rowHeight = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp54,305", 0) + g->GetFont()->GetHeight();
-	int leftX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp55,307", 10) + theX;
-	int rightX = (width + theX) - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp56,308", 10);
-	DoDrawStat(g, "Shots:", 0, stats->mUnk0x0, leftX, rightX, theY);
-	theY += rowHeight;
-	DoDrawStat(g, "Free Balls:", 0, stats->GetTotalFreeBalls(), leftX, rightX, theY);
-	theY += rowHeight;
-	DoDrawStat(g, "Style Shots:", 0, stats->GetTotalStyleShots(), leftX, rightX, theY);
-	theY += rowHeight;
-	DoDrawStat(g, "Best Shot:", 0, stats->mUnk0x4, leftX, rightX, theY);
-	theY += rowHeight;
-	DoDrawStat(g, "Best Fever:", 0, stats->mUnk0x8, leftX, rightX, theY);
-	theY += rowHeight;
-	char* theLastLabel;
-	int theLastMax;
-	int theLastStat;
+	GameStats* theStats = is_current ? &mCurProfile->mUnk0x12c : &mCurProfile->mUnk0x198;
+	int aRowHeight = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp54,305", 0) + g->GetFont()->GetHeight();
+	int aLeftX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp55,307", 10) + theX;
+	int aRightX = (aWidth + theX) - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp56,308", 10);
+	DoDrawStat(g, "Shots:", 0, theStats->mUnk0x0, aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Free Balls:", 0, theStats->GetTotalFreeBalls(), aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Style Shots:", 0, theStats->GetTotalStyleShots(), aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Best Shot:", 0, theStats->mUnk0x4, aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Best Fever:", 0, theStats->mUnk0x8, aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	char* aLastLabel;
+	int aLastMax;
+	int aLastStat;
 	if (is_current) {
-		DoDrawStat(g, "Total Score:", 0, mCurProfile->mUnk0x204, leftX, rightX, theY);
-		theLastStat = mCurProfile->mUnk0x20c;
-		theLastMax = 0;
-		theLastLabel = "Retries:";
+		DoDrawStat(g, "Total Score:", 0, mCurProfile->mUnk0x204, aLeftX, aRightX, theY);
+		aLastStat = mCurProfile->mUnk0x20c;
+		aLastMax = 0;
+		aLastLabel = "Retries:";
 	}
 	else {
-		DoDrawStat(g, "Challenges Finished:", mApp->mTrophyMgr->mUnk0x20, mCurProfile->mUnk0xfc.size(), leftX, rightX, theY);
-		theLastMax = mApp->mStageMgr->mUnk0x24;
-		theLastStat = mCurProfile->mUnk0x118.size();
-		theLastLabel = "Levels 100% Cleared:";
+		DoDrawStat(g, "Challenges Finished:", mApp->mTrophyMgr->mUnk0x20, mCurProfile->mUnk0xfc.size(), aLeftX, aRightX, theY);
+		aLastMax = mApp->mStageMgr->mUnk0x24;
+		aLastStat = mCurProfile->mUnk0x118.size();
+		aLastLabel = "Levels 100% Cleared:";
 	}
-	theY += rowHeight;
-	DoDrawStat(g, theLastLabel, theLastMax, theLastStat, leftX, rightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, aLastLabel, aLastMax, aLastStat, aLeftX, aRightX, theY);
 }
