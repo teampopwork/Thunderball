@@ -394,47 +394,38 @@ void AdventureScreen::DrawStats(Graphics* g, int theX, int theY, bool is_current
 		title = "Your All-Time Stats";
 	}
 	DrawAdventureFrame(g, theX, theY, width, titleX, title);
-	int yOffset = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp53,301", 0x19);
+	theY += ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp53,301", 0x19);
 	g->SetFont(FONT_OVERLOAD12OUTLINE);
 
-	GameStats* stats;
-	if (is_current) {
-		stats = &mCurProfile->mUnk0x12c;
-	}
-	else {
-		stats = &mCurProfile->mUnk0x198;
-	}
+	GameStats* stats = is_current ? &mCurProfile->mUnk0x12c : &mCurProfile->mUnk0x198;
 	int rowHeight = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp54,305", 0) + g->GetFont()->GetHeight();
 	int leftX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp55,307", 10) + theX;
 	int rightX = (width + theX) - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp56,308", 10);
-	int y = theY + yOffset;
-	DoDrawStat(g, "Shots:", 0, stats->mUnk0x0, leftX, rightX, y);
-	y += rowHeight;
-	DoDrawStat(g, "Free Balls:", 0, stats->GetTotalFreeBalls(), leftX, rightX, y);
-	y += rowHeight;
-	DoDrawStat(g, "Style Shots:", 0, stats->GetTotalStyleShots(), leftX, rightX, y);
-	y += rowHeight;
-	DoDrawStat(g, "Best Shot:", 0, stats->mUnk0x4, leftX, rightX, y);
-	y += rowHeight;
-	DoDrawStat(g, "Best Fever:", 0, stats->mUnk0x8, leftX, rightX, y);
-	y += rowHeight;
+	DoDrawStat(g, "Shots:", 0, stats->mUnk0x0, leftX, rightX, theY);
+	theY += rowHeight;
+	DoDrawStat(g, "Free Balls:", 0, stats->GetTotalFreeBalls(), leftX, rightX, theY);
+	theY += rowHeight;
+	DoDrawStat(g, "Style Shots:", 0, stats->GetTotalStyleShots(), leftX, rightX, theY);
+	theY += rowHeight;
+	DoDrawStat(g, "Best Shot:", 0, stats->mUnk0x4, leftX, rightX, theY);
+	theY += rowHeight;
+	DoDrawStat(g, "Best Fever:", 0, stats->mUnk0x8, leftX, rightX, theY);
+	theY += rowHeight;
 	char* theLastLabel;
 	int theLastMax;
 	int theLastStat;
 	if (is_current) {
-		DoDrawStat(g, "Total Score:", 0, mCurProfile->mUnk0x204, leftX, rightX, y);
+		DoDrawStat(g, "Total Score:", 0, mCurProfile->mUnk0x204, leftX, rightX, theY);
 		theLastStat = mCurProfile->mUnk0x20c;
 		theLastMax = 0;
 		theLastLabel = "Retries:";
 	}
 	else {
-		int maxChallenges = mApp->mTrophyMgr->mUnk0x20;
-		int numDoneChallenges = mCurProfile->mUnk0x104;
-		DoDrawStat(g, "Challenges Finished:", maxChallenges, numDoneChallenges, leftX, rightX, y);
+		DoDrawStat(g, "Challenges Finished:", mApp->mTrophyMgr->mUnk0x20, mCurProfile->mUnk0xfc.size(), leftX, rightX, theY);
 		theLastMax = mApp->mStageMgr->mUnk0x24;
-		theLastStat = mCurProfile->mUnk0x120;
+		theLastStat = mCurProfile->mUnk0x118.size();
 		theLastLabel = "Levels 100% Cleared:";
 	}
-	y += rowHeight;
-	DoDrawStat(g, theLastLabel, theLastMax, theLastStat, leftX, rightX, y);
+	theY += rowHeight;
+	DoDrawStat(g, theLastLabel, theLastMax, theLastStat, leftX, rightX, theY);
 }
