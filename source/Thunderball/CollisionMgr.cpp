@@ -4,6 +4,8 @@
 #include "Hole.h"
 #include "PhysObj.h"
 
+#include <SexyAppFramework/SexyVector.h>
+
 #include <algorithm>
 #include <cstddef>
 
@@ -264,12 +266,172 @@ void CollisionMgr::Update(bool param_1)
 	PhysObj::mNotifyCollisionFunc = NULL;
 }
 
-// STUB: POPCAPGAME1 0x00454dc0
-void CollisionMgr::BeginUpdateOneBall(Ball* param_1)
+// FUNCTION: POPCAPGAME1 0x00454dc0
+void CollisionMgr::BeginUpdateOneBall(Ball* theBall)
 {
+	float aSeventyFive = (float) ModVal(0, "SEXY_SEXYMODVALc:\\gamesrc\\cpp\\thunderball\\CollisionMgr.cpp81,266", 0x4b);
+
+	float aLeftMinus = theBall->mLeft - aSeventyFive;
+	float aRightPlus = theBall->mRight + aSeventyFive;
+	float aTopMinus = theBall->mTop - aSeventyFive;
+	float aBottomPlus = aSeventyFive + theBall->mBottom;
+
+	mUnk0x68.resize(0);      
+
+	this->mUnk0x58 = aLeftMinus;
+	this->mUnk0x5C = aRightPlus;
+	this->mUnk0x60 = aTopMinus;
+	this->mUnk0x64 = aBottomPlus;
+
+	if (mUnk0x78) {
+		for (std::vector<EndPoint>::iterator anIter = mObjects1.begin(); anIter != mObjects1.end(); ++anIter) {
+			EndPoint& anEndPoint = *anIter;
+			if (!anEndPoint.mValue2) {
+				PhysObj* aPhysObj = anEndPoint.mObject;
+				// This is the same check as below except for the first condition.
+				if (
+					aPhysObj->mPegInfo.get() == NULL &&
+					aPhysObj->mLeft <= aRightPlus &&
+					aPhysObj->mRight >= aLeftMinus &&
+					aPhysObj->mTop <= aBottomPlus &&
+					aPhysObj->mBottom >= aTopMinus
+				) {
+					mUnk0x68.push_back(aPhysObj);
+				}
+			}
+		}
+	} else {
+		for (std::vector<EndPoint>::iterator anIter = mObjects1.begin(); anIter != mObjects1.end(); ++anIter) {
+			EndPoint& anEndPoint = *anIter;
+			if (!anEndPoint.mValue2) {
+				PhysObj* aPhysObj = anEndPoint.mObject;
+				if (
+					aPhysObj->mLeft <= aRightPlus &&
+					aPhysObj->mRight >= aLeftMinus &&
+					aPhysObj->mTop <= aBottomPlus &&
+					aPhysObj->mBottom >= aTopMinus
+				) {
+					mUnk0x68.push_back(aPhysObj);
+				}
+			}
+		}
+	}
 }
 
-// STUB: POPCAPGAME1 0x00454f90
-void CollisionMgr::UpdateOneBall(Ball* param_1, SexyVector2* param_2)
+// TEMPLATE: POPCAPGAME1 0x004fc9b0
+//  std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::const_iterator::_Inc
+
+// FUNCTION: POPCAPGAME1 0x00454f90
+bool CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 {
+	// isCollided?
+	bool local_11 = false;
+
+	mUnk0x38.resize(0);
+
+	if (
+		theBall->mRight > mUnk0x5C || theBall->mLeft < mUnk0x58
+		|| theBall->mTop < mUnk0x60 || theBall->mBottom > mUnk0x64
+	) {
+		BeginUpdateOneBall(theBall);
+	}
+
+	std::set<CollisionPair> aSet;
+	std::set<CollisionPair> aSet2;
+		
+	for (std::vector<PhysObj*>::iterator anIter = mUnk0x68.begin(); anIter != mUnk0x68.end(); ++anIter) {
+		PhysObj* aPhysObj = *anIter;
+
+		if (
+			aPhysObj->mUnk0x24 &&
+			aPhysObj->mLeft <= theBall->mRight &&
+			aPhysObj->mRight >= theBall->mLeft &&
+			aPhysObj->mTop <= theBall->mBottom &&
+			aPhysObj->mBottom >= theBall->mTop
+		) {
+			switch (aPhysObj->mPhysType) {
+			case PHYS_3: {
+				aSet.insert(CollisionPair(theBall, aPhysObj));
+				break;
+			}
+			case PHYS_LINE:
+			case PHYS_POLY: {
+				aSet2.insert(CollisionPair(theBall, aPhysObj));
+				break;
+			}
+			case PHYS_HOLE: {
+				Hole* hole = static_cast<Hole*>(aPhysObj);
+				if (
+					hole->mUnk0xe4 != NULL && hole->CheckCollision(theBall)
+				) {
+					mUnk0x0 = true;
+					theBall->SetHoleOut(hole->mUnk0xe4, 0);
+					if (
+						(aPhysObj->mMover != NULL && aPhysObj->mUnk0x26) ||
+						(hole->mUnk0xe4->mMover != NULL && hole->mUnk0xe4->mUnk0x26)
+					) {
+						local_11 = true;
+						if (theVec != NULL) {
+							// TODO still weird 
+							theVec->x = theBall->mCenterX;
+							theVec->y = theBall->mCenterY;
+						}
+					}
+				}
+				break;
+			}
+			}
+		}
+	}
+
+	for (std::set<CollisionPair>::iterator anIter = aSet.begin(); anIter != aSet.end(); ++anIter) {
+		if (theBall->CheckBallCollision(static_cast<Ball*>(anIter->mSecond))) {
+			local_11 = true;
+		}
+	}
+
+	for (std::set<CollisionPair>::iterator anIter = aSet2.begin(); anIter != aSet2.end(); ++anIter) {
+		mUnk0x38.push_back(anIter->mSecond);
+	}
+
+	if (
+		!mUnk0x38.empty() &&
+		theBall->DoCollideUpdate(&mUnk0x38, theVec)
+	) {
+		local_11 = true;
+	}
+
+	if (theBall->mUnk0x141 == false) {
+		theBall->DoNonCollideUpdate();
+	}
+
+	return local_11;
+}
+
+// FUNCTION: POPCAPGAME1 0x00432740
+CollisionPair::CollisionPair(PhysObj* a, PhysObj* b)
+{
+	if (
+		a->mPhysType == PHYS_BALL &&
+		(b->mPhysType != PHYS_BALL || (a->mCurSortId < b->mCurSortId))
+	) {
+		mFirst = a;
+		mSecond = b;
+	} else {
+		mSecond = a;
+		mFirst = b;
+	}
+}
+
+// FUNCTION: POPCAPGAME1 0x00432780
+bool CollisionPair::operator<(const CollisionPair& other) const
+{
+    if (mFirst == other.mFirst) {
+        if (mSecond->mPhysType != other.mSecond->mPhysType) {
+            return mSecond->mPhysType < other.mSecond->mPhysType;
+        }
+        return mSecond->mCurSortId < other.mSecond->mCurSortId;
+    }
+
+    return mFirst->mCurSortId < other.mFirst->mCurSortId;
 }
