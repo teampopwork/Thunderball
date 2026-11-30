@@ -17,10 +17,11 @@ class SexyVector2;
 // Maybe this actually wants to be an std::pair instead.
 class CollisionPair {
 public:
-	PhysObj* first;
-	PhysObj* second;
+	PhysObj* mFirst;
+	PhysObj* mSecond;
 
 	CollisionPair(PhysObj* a, PhysObj* b);
+	bool operator<(const CollisionPair& other) const;
 };
 
 class CollisionMgr {

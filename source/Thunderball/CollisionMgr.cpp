@@ -412,10 +412,23 @@ CollisionPair::CollisionPair(PhysObj* a, PhysObj* b)
 		a->mPhysType == PHYS_BALL &&
 		(b->mPhysType != PHYS_BALL || (a->mCurSortId < b->mCurSortId))
 	) {
-		this->first = a;
-		this->second = b;
+		mFirst = a;
+		mSecond = b;
 	} else {
 		this->second = a;
 		this->first = b;
 	}
+}
+
+// FUNCTION: POPCAPGAME1 0x00432780
+bool CollisionPair::operator<(const CollisionPair& other) const
+{
+    if (mFirst == other.mFirst) {
+        if (mSecond->mPhysType != other.mSecond->mPhysType) {
+            return mSecond->mPhysType < other.mSecond->mPhysType;
+        }
+        return mSecond->mCurSortId < other.mSecond->mCurSortId;
+    }
+
+    return mFirst->mCurSortId < other.mFirst->mCurSortId;
 }
