@@ -63,7 +63,7 @@ public:
 	void NotifyCollision(PhysObj* param_1, PhysObj* param_2);
 	void Update(bool param_1);
 	void BeginUpdateOneBall(Ball* param_1);
-	void UpdateOneBall(Ball* param_1, SexyVector2* param_2);
+	bool UpdateOneBall(Ball* param_1, SexyVector2* param_2);
 };
 
 } // namespace Sexy

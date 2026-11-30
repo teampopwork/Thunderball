@@ -4,6 +4,8 @@
 #include "Hole.h"
 #include "PhysObj.h"
 
+#include <SexyAppFramework/SexyVector.h>
+
 #include <algorithm>
 #include <cstddef>
 
@@ -316,9 +318,15 @@ void CollisionMgr::BeginUpdateOneBall(Ball* theBall)
 	}
 }
 
+// TEMPLATE: POPCAPGAME1 0x004fc9b0
+//  std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::const_iterator::_Inc
+
 // FUNCTION: POPCAPGAME1 0x00454f90
-void CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
+bool CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 {
+	// isCollided?
+	bool local_11 = false;
+
 	mUnk0x38.resize(0);
 
 	if (
@@ -328,13 +336,9 @@ void CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 		BeginUpdateOneBall(theBall);
 	}
 
-	// isCollided? never gets used though.
-	bool local_11 = false;
-
-	std::map<PhysObj*, PhysObj*> aMap;
-	// UNUSED? Two maps are initialized in the orig, so keeping this for better matching for now.
-	std::map<PhysObj*, PhysObj*> aMap2;
-
+	std::set<CollisionPair> aSet;
+	std::set<CollisionPair> aSet2;
+		
 	for (std::vector<PhysObj*>::iterator anIter = mUnk0x68.begin(); anIter != mUnk0x68.end(); ++anIter) {
 		PhysObj* aPhysObj = *anIter;
 
@@ -347,14 +351,12 @@ void CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 		) {
 			switch (aPhysObj->mPhysType) {
 			case PHYS_3: {
-				CollisionPair CStack_30 = CollisionPair::CollisionPair(theBall, aPhysObj);
-				aMap[CStack_30.first] = CStack_30.second;
+				aSet.insert(CollisionPair(theBall, aPhysObj));
 				break;
 			}
 			case PHYS_LINE:
 			case PHYS_POLY: {
-				CollisionPair CStack_38 = CollisionPair::CollisionPair(theBall, aPhysObj);
-				aMap[CStack_38.first] = CStack_38.second;
+				aSet2.insert(CollisionPair(theBall, aPhysObj));
 				break;
 			}
 			case PHYS_HOLE: {
@@ -368,12 +370,11 @@ void CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 						(aPhysObj->mMover != NULL && aPhysObj->mUnk0x26) ||
 						(hole->mUnk0xe4->mMover != NULL && hole->mUnk0xe4->mUnk0x26)
 					) {
-						local_11 = 1;
+						local_11 = true;
 						if (theVec != NULL) {
-							// TODO probably need (mCenterX,mCenterY) to be a SexyVector2.
-							float local_24 = theBall->mCenterY;
+							// TODO still weird 
 							theVec->x = theBall->mCenterX;
-							theVec->y = local_24;
+							theVec->y = theBall->mCenterY;
 						}
 					}
 				}
@@ -383,14 +384,14 @@ void CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 		}
 	}
 
-	for (std::map<PhysObj*, PhysObj*>::iterator anIter = aMap.begin(); anIter != aMap.end(); ++anIter) {
-		if (theBall->CheckBallCollision(static_cast<Ball*>(anIter->second))) {
+	for (std::set<CollisionPair>::iterator anIter = aSet.begin(); anIter != aSet.end(); ++anIter) {
+		if (theBall->CheckBallCollision(static_cast<Ball*>(anIter->mSecond))) {
 			local_11 = true;
 		}
 	}
 
-	for (std::map<PhysObj*, PhysObj*>::iterator anIter = aMap.begin(); anIter != aMap.end(); ++anIter) {
-		mUnk0x38.push_back(anIter->first);
+	for (std::set<CollisionPair>::iterator anIter = aSet2.begin(); anIter != aSet2.end(); ++anIter) {
+		mUnk0x38.push_back(anIter->mSecond);
 	}
 
 	if (
@@ -403,6 +404,8 @@ void CollisionMgr::UpdateOneBall(Ball* theBall, SexyVector2* theVec)
 	if (theBall->mUnk0x141 == false) {
 		theBall->DoNonCollideUpdate();
 	}
+
+	return local_11;
 }
 
 // FUNCTION: POPCAPGAME1 0x00432740
@@ -415,8 +418,8 @@ CollisionPair::CollisionPair(PhysObj* a, PhysObj* b)
 		mFirst = a;
 		mSecond = b;
 	} else {
-		this->second = a;
-		this->first = b;
+		mSecond = a;
+		mFirst = b;
 	}
 }
 
