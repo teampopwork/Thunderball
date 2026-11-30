@@ -355,24 +355,25 @@ void AdventureScreen::DrawPersonalHighScores(Graphics* g, int theX, int theY)
 }
 
 // FUNCTION: POPCAPGAME1 0x004885a0
-void DoDrawStatInner(Graphics* g, int y, int rightX, int leftX, const SexyString& rightStr, const SexyString& labelStr)
+static void DoDrawStatInner(Graphics* g, const SexyString& labelStr, const SexyString& rightStr, int leftX, int rightX, int y)
 {
-	g->SetColor(Color::Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp49,273", 0xffff00)));
+	{
+		Color c = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp49,273", 0xffff00));
+		g->SetColor(c);
+	}
 	g->DrawString(labelStr, leftX, y);
 	g->SetColor(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp50,275", 0x88ff88));
-	int width = g->GetFont()->StringWidth(rightStr);
-	g->DrawString(rightStr, rightX - width, y);
-	return;
+	g->DrawString(rightStr, rightX - g->GetFont()->StringWidth(rightStr), y);
 }
 
 // FUNCTION: POPCAPGAME1 0x004896b0
-void DoDrawStat(Graphics* g, char* labelStr, int max, int stat, int leftX, int rightX, int y)
+static void DoDrawStat(Graphics* g, char* labelStr, int max, int stat, int leftX, int rightX, int y)
 {
 	SexyString statStr = CommaSeperate(stat);
 	if (0 < max) {
 		statStr += StrFormat(" / %d", max);
 	}
-	DoDrawStatInner(g, y, rightX, leftX, statStr, labelStr);
+	DoDrawStatInner(g, labelStr, statStr, leftX, rightX, y);
 }
 
 // FUNCTION: POPCAPGAME1 0x004897c0
@@ -428,5 +429,4 @@ void AdventureScreen::DrawStats(Graphics* g, int theX, int theY, bool is_current
 	}
 	y += rowHeight;
 	DoDrawStat(g, theLastLabel, theLastMax, theLastStat, leftX, rightX, y);
-	return;
 }
