@@ -1001,9 +1001,10 @@ enum ResourceId {
 	RESOURCE_ID_MAX
 };
 
-Image* GetImageById(int theId);
-Font* GetFontById(int theId);
-int GetSoundById(int theId);
+void* GetResourceById(int theId);
+#define GetImageById(theId) static_cast<Image*>(GetResourceById(theId))
+#define GetFontById(theId) static_cast<Font*>(GetResourceById(theId))
+#define GetSoundById(theId) static_cast<void*>(GetResourceById(theId))
 
 Image*& GetImageRefById(int theId);
 Font*& GetFontRefById(int theId);
