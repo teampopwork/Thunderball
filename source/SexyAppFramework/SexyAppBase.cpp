@@ -55,10 +55,12 @@ SEHCatcher Sexy::gSEHCatcher;
 HMODULE gDDrawDLL = NULL;
 // GLOBAL: POPCAPGAME1 0x006873b4
 HMODULE gDSoundDLL = NULL;
+// GLOBAL: POPCAPGAME1 0x006873b8
 HMODULE gVersionDLL = NULL;
 
 //typedef struct { UINT cbSize; DWORD dwTime; } LASTINPUTINFO;
 typedef BOOL (WINAPI*GetLastInputInfoFunc)(LASTINPUTINFO *plii);
+// GLOBAL: POPCAPGAME1 0x006873bc
 GetLastInputInfoFunc gGetLastInputInfoFunc = NULL;
 // GLOBAL: POPCAPGAME1 0x006873c0
 static bool gScreenSaverActive = false;
@@ -145,6 +147,24 @@ void* GetSHGetFolderPath(const char* theDLL, HMODULE* theMod)
 
 //////////////////////////////////////////////////////////////////////////
 
+
+// TEMPLATE: POPCAPGAME1 0x49d6a0
+// std::_Tree<std::_Tmap_traits<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,Sexy::SharedImage,std::less<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > const,Sexy::SharedImage> >,0> >::_Buynode(void)
+
+// TEMPLATE: POPCAPGAME1 0x43f0d0
+// std::list<Sexy::WidgetSafeDeleteInfo,std::allocator<Sexy::WidgetSafeDeleteInfo> >::_Buynode
+
+// TEMPLATE: POPCAPGAME1 0x52b920
+// std::list<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int>,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int> > >::_Buynode(void)
+
+// TEMPLATE: POPCAPGAME1 0x52b9c0
+// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,double,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,double> >,0> >::_Buynode(void)
+
+// TEMPLATE: POPCAPGAME1 0x52ba00
+// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > >,0> >::_Buynode(void)
+
+
+
 // FUNCTION: POPCAPGAME1 0x0053d450
 SexyAppBase::SexyAppBase()
 {
@@ -207,7 +227,7 @@ SexyAppBase::SexyAppBase()
 	mIsDrawing = false;
 	mLastDrawWasEmpty = false;	
 	mLastTimeCheck = 0;
-	mUpdateMultiplier = 1;
+	mUpdateMultiplier = 1.0;
 	mPaused = false;
 	mFastForwardToUpdateNum = 0;
 	mFastForwardToMarker = false;
@@ -247,11 +267,14 @@ SexyAppBase::SexyAppBase()
 	mSkipSignatureChecks = false;	
 	mCtrlDown = false;
 	mAltDown = false;
+	mUnk0x5b0 = true;
 	mStepMode = 0;
 	mCleanupSharedImages = false;
 	mStandardWordWrap = true;
 	mbAllowExtendedChars = true;
 	mEnableMaximizeButton = false;
+	mUnk0x504 = true;
+	mUnk0x505 = false;
 
 	mMusicVolume = 0.85;
 	mSfxVolume = 0.85;
@@ -291,6 +314,7 @@ SexyAppBase::SexyAppBase()
 	mRecommendedVidMemory3D = 14;
 	mRelaxUpdateBacklogCount = 0;
 	mWidescreenAware = false;
+	mUnk0x5d9 = true;
 	mEnableWindowAspect = false;
 	mWindowAspect.Set(4, 3);
 	mIsWideWindow = false;
@@ -307,17 +331,12 @@ SexyAppBase::SexyAppBase()
 		mAdd8BitMaxTable[i] = 255;
 	
 	// Set default strings.  Init could read in overrides from partner.xml
-	SetString("DIALOG_BUTTON_OK",		L"OK");
-	SetString("DIALOG_BUTTON_CANCEL",	L"CANCEL");
-
-	SetString("UPDATE_CHECK_TITLE",		L"Update Check");
-	SetString("UPDATE_CHECK_BODY",		L"Checking if there are any updates available for this product ...");
-
-	SetString("UP_TO_DATE_TITLE",		L"Up to Date");	
-	SetString("UP_TO_DATE_BODY",		L"There are no updates available for this product at this time.");
-	SetString("NEW_VERSION_TITLE",		L"New Version");
-	SetString("NEW_VERSION_BODY",		L"There is an update available for this product.  Would you like to visit the web site to download it?");
-	
+	SetString("UPDATE_CHECK_TITLE",		L"U");
+	SetString("UPDATE_CHECK_BODY",		L"C");
+	SetString("UP_TO_DATE_TITLE",		L"U");
+	SetString("UP_TO_DATE_BODY",		L"T");
+	SetString("NEW_VERSION_TITLE",		L"N");
+	SetString("NEW_VERSION_BODY",		L"T");
 
 	mDemoPrefix = "sexyapp";
 	mDemoFileName = mDemoPrefix + ".dmo";
@@ -950,10 +969,10 @@ Dialog*	SexyAppBase::GetDialog(int theDialogId)
 }
 
 // TEMPLATE: POPCAPGAME1 0x0040c8e0
-// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const ,Sexy::Dialog *> >,0> >::find
+// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const,Sexy::Dialog *> >,0> >::find
 
 // TEMPLATE: POPCAPGAME1 0x0040e970
-// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::erase(class std::_Tree<class std::_Tmap_traits<int, class Sexy::RefCount *, struct std::less<int>, class std::allocator<struct std::pair<int const, class Sexy::RefCount *>>, 0>>::iterator)
+// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const,Sexy::MemoryImage *> >,1> >::erase(class std::_Tree<class std::_Tmap_traits<int, class Sexy::RefCount *, struct std::less<int>, class std::allocator<struct std::pair<int const, class Sexy::RefCount *>>, 0>>::iterator)
 
 // FUNCTION: POPCAPGAME1 0x0052e350
 bool SexyAppBase::KillDialog(int theDialogId, bool removeWidget, bool deleteWidget)
@@ -1009,22 +1028,22 @@ int SexyAppBase::GetDialogCount()
 }
 
 // TEMPLATE: POPCAPGAME1 0x0041d770
-// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const ,Sexy::Dialog *> >,0> >::insert
+// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const,Sexy::Dialog *> >,0> >::insert
 
 // TEMPLATE: POPCAPGAME1 0x00444390
-// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::_Insert
+// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const,Sexy::MemoryImage *> >,1> >::_Insert
 
 // TEMPLATE: POPCAPGAME1 0x004ba9d0
-// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<int, void *, struct std::less<int>, class std::allocator<struct std::pair<int const, void *>>, 0>>::_Node *, struct std::_Tree_nod<class std::_Tmap_traits<int, void *, struct std::less<int>, class std::allocator<struct std::pair<int const, void *>>, 0>>::_Node *, struct std::_Tree_nod<class std::_Tmap_traits<int, void *, struct std::less<int>, class std::allocator<struct std::pair<int const, void *>>, 0>>::_Node *, struct std::pair<int const, void *> const &, char)
+// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const,Sexy::MemoryImage *> >,1> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<int, void *, struct std::less<int>, class std::allocator<struct std::pair<int const, void *>>, 0>>::_Node *, struct std::_Tree_nod<class std::_Tmap_traits<int, void *, struct std::less<int>, class std::allocator<struct std::pair<int const, void *>>, 0>>::_Node *, struct std::_Tree_nod<class std::_Tmap_traits<int, void *, struct std::less<int>, class std::allocator<struct std::pair<int const, void *>>, 0>>::_Node *, struct std::pair<int const, void *> const &, char)
 
 // TEMPLATE: POPCAPGAME1 0x00408960
-// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const ,Sexy::Dialog *> >,0> >::_Lrotate
+// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const,Sexy::Dialog *> >,0> >::_Lrotate
 
 // TEMPLATE: POPCAPGAME1 0x0052adf0
-// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::_Rrotate
+// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const,Sexy::MemoryImage *> >,1> >::_Rrotate
 
 // TEMPLATE: POPCAPGAME1 0x00408c60
-// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const ,Sexy::Dialog *> >,0> >::const_iterator::_Dec
+// std::_Tree<std::_Tmap_traits<int,Sexy::Dialog *,std::less<int>,std::allocator<std::pair<int const,Sexy::Dialog *> >,0> >::const_iterator::_Dec
 
 // FUNCTION: POPCAPGAME1 0x00534330
 void SexyAppBase::AddDialog(int theDialogId, Dialog* theDialog)
@@ -6069,6 +6088,15 @@ StringVector SexyAppBase::GetStringVector(const std::string& theId)
 		return StringVector();
 }
 
+// TEMPLATE: POPCAPGAME1 0x0052dde0
+// std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > >::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > >(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, class std::basic_string<wchar_t, struct std::char_traits<wchar_t>, class std::allocator<wchar_t>> const &)
+
+// TEMPLATE: POPCAPGAME1 0x005351d0	
+// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >,0> >::insert
+
+// TEMPLATE: POPCAPGAME1 0x00501800
+// std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >::assign(class std::basic_string<wchar_t, struct std::char_traits<wchar_t>, class std::allocator<wchar_t>> const &, unsigned int, unsigned int)
+
 // FUNCTION: POPCAPGAME1 0x00535880
 void SexyAppBase::SetString(const std::string& theId, const std::wstring& theValue)
 {
@@ -6173,7 +6201,7 @@ void SexyAppBase::ParseCmdLine(const std::string& theCmdLine)
 }
 
 // TEMPLATE: POPCAPGAME1 0x00409740
-// std::_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0> >::_Buynode(void)
+// std::_Tree<std::_Tset_traits<Sexy::MemoryImage *,std::less<Sexy::MemoryImage *>,std::allocator<Sexy::MemoryImage *>,0> >::_Buynode(void)
 
 // TEMPLATE: POPCAPGAME1 0x0041d6c0
 // std::_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0> >::insert

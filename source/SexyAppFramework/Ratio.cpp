@@ -4,6 +4,7 @@
 namespace Sexy
 {
 
+	// FUNCTION: POPCAPGAME1 0x004fc190
 	Ratio::Ratio()
 		: mNumerator(1)
 		, mDenominator(1)
@@ -15,6 +16,8 @@ namespace Sexy
 		Set(theNumerator, theDenominator);
 	}
 
+	
+	// FUNCTION: POPCAPGAME1 0x004fc1a0
 	void Ratio::Set(int theNumerator, int theDenominator)
 	{
 		// find the greatest-common-denominator of theNumerator and theDenominator.
