@@ -48,17 +48,17 @@ public:
 	bool mUnk0xee;
 	bool mUnk0xef;
 	std::multiset<int> mAdventureScores; // +0xf0
-	std::set<int> mUnk0xfc;              // +0xfc
+	std::set<int> mUnk0xfc;              // +0xfc, set of challenges?
 	std::map<int, int, std::greater<int> > mUnk0x108; // +0x108
 	int mUnk0x114;
-	std::set<std::string, struct StringLessNoCase> mUnk0x118;        // +0x118
+	std::set<std::string, struct StringLessNoCase> mUnk0x118; // +0x118, set of levels cleared?
 	int mUnk0x124;
 	int mUnk0x128;
 	GameStats mUnk0x12c;
 	GameStats mUnk0x198;
-	int mUnk0x204;
+	int mUnk0x204; // total score?
 	int mUnk0x208;
-	int mUnk0x20c;
+	int mUnk0x20c; // retries?
 
 	PlayerInfo();
 	PlayerInfo(const PlayerInfo& param_1);

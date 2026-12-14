@@ -7,6 +7,7 @@
 #include "ThunderButton.h"
 #include "ThunderCommon.h"
 #include "ThunderballApp.h"
+#include "TrophyMgr.h"
 
 #include <SexyAppFramework/Font.h>
 #include <SexyAppFramework/Graphics.h>
@@ -16,6 +17,53 @@
 #include <set>
 
 using namespace Sexy;
+
+// FUNCTION: POPCAPGAME1 0x00488710
+static void DrawAdventureFrame(Graphics* g, int param_1, int param_2, int param_3, int param_4, const std::string& param_5)
+{
+	g->SetColor(Color(0, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp14,142", 0x80)));
+	g->FillRect(param_1, param_2, param_3, param_4);
+
+	g->SetColor(Color(0, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp15,144", 0x80)));
+	g->FillRect(
+		param_1,
+		param_2 - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp16,145", 0x14),
+		param_3,
+		ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp17,145", 0x14)
+	);
+
+	g->SetFont(GetFontById(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp18,147", 0xe)));
+	{
+		Color aColor = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp19,148", 0xffd305));
+		g->SetColor(aColor);
+	}
+	int aWidth = g->GetFont()->StringWidth(param_5);
+	int aX = (param_3 - aWidth) / 2 + param_1;
+	int aY = param_2 + 5;
+	g->DrawString(param_5, aX, aY);
+	if (ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp20,151", true)) {
+		Rect aRect = Rect(
+			param_1 - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp21,153", 8),
+			param_2 - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp22,153", 0x1c),
+			param_3 + ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp23,153", 0x10),
+			param_4 + ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp24,153", 0x24)
+		);
+	
+		g->DrawImageBox(aRect, IMAGE_DLG_BLUEFRAME);
+	}
+
+
+	if (ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp25,157", false)) {
+		Rect aRect2 = IMAGE_DLG_STAGEBAR->GetCelRect(0);
+		Rect aRect = Rect(
+			param_1 - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp26,160", 4),
+			param_2 - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp27,160", 2),
+			param_3 + ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp28,160", 9),
+			aRect2.mHeight
+		);
+		g->DrawImageBox(aRect2, aRect, IMAGE_DLG_STAGEBAR);
+	}
+}
 
 // SYNTHETIC: POPCAPGAME1 0x004886e0
 // Sexy::AdventureScreen::`scalar deleting destructor'
@@ -35,8 +83,7 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 		mContinueButton->mLabel = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp0,45", "Start");
 	}
 
-	std::string highscore = "_adventure";
-	mHighScores = mApp->mHighScoreMgr->GetScores(&highscore, false);
+	mHighScores = mApp->mHighScoreMgr->GetScores(&std::string("_adventure"), false);
 
 	AddWidget(mContinueButton);
 	AddWidget(mRestartButton);
@@ -69,8 +116,7 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 	if (stageInfo != NULL) {
 		LevelInfo* levelInfo = stageInfo->GetLevelInfo(dVar16);
 		if (levelInfo != 0) {
-			std::string fileName = GetFileName(levelInfo->mUnk0x14);
-			Image* image = reinterpret_cast<Image*>(mApp->GetImage("levels/" + fileName, true));
+			Image* image = reinterpret_cast<Image*>(mApp->GetImage("levels/" + GetFileName(levelInfo->mUnk0x14, true), true));
 			if (image != NULL) {
 				g.SetFastStretch(false);
 				Rect aRect1 = Rect(0, 0, image->mWidth, image->mHeight);
@@ -78,13 +124,14 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 				int local_58 = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp2,75", 0x2d);
 				int local_34 = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp3,76", 0x41);
 				int iVar10 = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp4,77", 0x5f);
-				Rect aRect2 = Rect(local_54, local_34, (mUnk0x98->mWidth - iVar10) - local_34, (mUnk0x98->mHeight - local_58) - local_54);
+				Rect aRect2 = Rect(local_54, local_34, (mUnk0x98->mWidth - local_58) - local_54, (mUnk0x98->mHeight - iVar10) - local_34);
 				if (ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp5,80", false)) {
-					g.DrawImage(image, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp6,83", 0) + (mWidth - image->mWidth) / 2, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp7,83", 0) + (mHeight - image->mHeight) / 2);
-				}
-				else {
 					g.DrawImage(image, aRect2, aRect1);
 				}
+				else {
+					g.DrawImage(image, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp6,83", 0) + (mWidth - image->mWidth) / 2, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp7,83", 0) + (mHeight - image->mHeight) / 2);
+				}
+				delete image;
 			}
 		}
 	}
@@ -96,8 +143,11 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 	mUnk0x9c = false;
 	if (mCurProfile != NULL) {
 		std::string name = mCurProfile->GetSavedGameName(mApp->mGameMode);
-		if (!name.empty()) {
-			mUnk0x9c = mApp->FileExists(name);
+		if (name.empty()) {
+			// Yep, this logic happens when the name is empty. Seems backwards.
+			if (mApp->FileExists(name)) {
+				mUnk0x9c = true;	
+			}
 		}
 	}
 
@@ -136,24 +186,26 @@ void AdventureScreen::Draw(Graphics* g)
 {
 	g->DrawImage(mUnk0x98, 0, 0);
 	int stage = mCurProfile->mUnk0x30 + 1;
-	if (stage < 0) {
-		stage = 0;
+	if (stage < 1) {
+		stage = 1;
 	}
 	else if (11 < stage) {
 		stage = 11;
 	}
 
 	int level = mCurProfile->mUnk0x34 + 1;
-	if (level < 0) {
-		level = 0;
+	if (level < 1) {
+		level = 1;
 	}
 	else if (5 < level) {
 		level = 5;
 	}
 
 	std::string adventureStr = StrFormat("Adventure Stage %d-%d", stage, level);
-	Color aColor = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp57,348", 0xaaffff));
-	g->SetColor(aColor);
+	{
+		Color aColor = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp57,348", 0xaaffff));
+		g->SetColor(aColor);
+	}
 
 	g->SetFont(GetFontById(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp58,349", 0x2f)));
 	WriteCenteredLine(g, ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp59,350", 0x30), adventureStr);
@@ -185,14 +237,16 @@ void AdventureScreen::DrawOverlay(Graphics* g)
 // FUNCTION: POPCAPGAME1 0x004886a0
 void AdventureScreen::ButtonDepress(int theId)
 {
-	if (theId == 0) {
+	switch (theId) {
+	case 0:
 		StartGame();
-	}
-	else if (theId == 1) {
+		break;
+	case 1:
 		mApp->DoConfirmRestartAdventureDialog();
-	}
-	else if (theId == 2) {
+		break;
+	case 2:
 		mApp->ShowMainMenu();
+		break;
 	}
 }
 
@@ -308,7 +362,70 @@ void AdventureScreen::DrawPersonalHighScores(Graphics* g, int theX, int theY)
 	}
 }
 
-// STUB: POPCAPGAME1 0x004897c0
-void AdventureScreen::DrawStats(Graphics* g, int theX, int theY, bool param_1)
+// FUNCTION: POPCAPGAME1 0x004885a0
+static void DoDrawStatInner(Graphics* g, const SexyString& theLabelStr, const SexyString& theRightStr, int theLeftX, int theRightX, int theY)
 {
+	{
+		Color c = Color(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp49,273", 0xffff00));
+		g->SetColor(c);
+	}
+	g->DrawString(theLabelStr, theLeftX, theY);
+	g->SetColor(ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp50,275", 0x88ff88));
+	g->DrawString(theRightStr, theRightX - g->GetFont()->StringWidth(theRightStr), theY);
+}
+
+// FUNCTION: POPCAPGAME1 0x004896b0
+static void DoDrawStat(Graphics* g, char* labelStr, int theMax, int theStat, int theLeftX, int theRightX, int theY)
+{
+	SexyString statStr = CommaSeperate(theStat);
+	if (0 < theMax) {
+		statStr += StrFormat(" / %d", theMax);
+	}
+	DoDrawStatInner(g, labelStr, statStr, theLeftX, theRightX, theY);
+}
+
+// FUNCTION: POPCAPGAME1 0x004897c0
+void AdventureScreen::DrawStats(Graphics* g, int theX, int theY, bool is_current)
+{
+	int aWidth = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp51,295", 0x118);
+	int aTitleX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp52,296", 0x8c);
+	char* aTitle = "Your Current Stats";
+	if (!is_current) {
+		aTitle = "Your All-Time Stats";
+	}
+	DrawAdventureFrame(g, theX, theY, aWidth, aTitleX, aTitle);
+	theY += ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp53,301", 0x19);
+	g->SetFont(FONT_OVERLOAD12OUTLINE);
+
+	GameStats* theStats = is_current ? &mCurProfile->mUnk0x12c : &mCurProfile->mUnk0x198;
+	int aRowHeight = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp54,305", 0) + g->GetFont()->GetHeight();
+	int aLeftX = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp55,307", 10) + theX;
+	int aRightX = (aWidth + theX) - ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp56,308", 10);
+	DoDrawStat(g, "Shots:", 0, theStats->mUnk0x0, aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Free Balls:", 0, theStats->GetTotalFreeBalls(), aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Style Shots:", 0, theStats->GetTotalStyleShots(), aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Best Shot:", 0, theStats->mUnk0x4, aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	DoDrawStat(g, "Best Fever:", 0, theStats->mUnk0x8, aLeftX, aRightX, theY);
+	theY += aRowHeight;
+	char* aLastLabel;
+	int aLastMax;
+	int aLastStat;
+	if (is_current) {
+		DoDrawStat(g, "Total Score:", 0, mCurProfile->mUnk0x204, aLeftX, aRightX, theY);
+		aLastStat = mCurProfile->mUnk0x20c;
+		aLastMax = 0;
+		aLastLabel = "Retries:";
+	}
+	else {
+		DoDrawStat(g, "Challenges Finished:", mApp->mTrophyMgr->mUnk0x20, mCurProfile->mUnk0xfc.size(), aLeftX, aRightX, theY);
+		aLastMax = mApp->mStageMgr->mUnk0x24;
+		aLastStat = mCurProfile->mUnk0x118.size();
+		aLastLabel = "Levels 100% Cleared:";
+	}
+	theY += aRowHeight;
+	DoDrawStat(g, aLastLabel, aLastMax, aLastStat, aLeftX, aRightX, theY);
 }
