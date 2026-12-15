@@ -333,22 +333,28 @@ std::string* CharacterMgr::GetCharacterTip(int param_1, unsigned long param_2)
 	return &anEmptyString;
 }
 
-// FUNCTION: POPCAPGAME1 0x00442bd0
-int CharacterMgr::GetCurCharFrame(CharacterInfo* param_1)
-{
-	if (param_1->mFrames.empty()) {
-		int iVar1 = param_1->mFrames.size();
-		if (iVar1 != 0) {
-			if (mUnk0x24 < 1) {
-				return param_1->mFrames.back();
-			}
+// TEMPLATE: POPCAPGAME1 0x00442160
+// std::vector<Sexy::CharacterImage,std::allocator<Sexy::CharacterImage> >::back
 
-			int iVar3 = iVar1 - mUnk0x24;
-			if (-1 < iVar3 && iVar3 < iVar1) {
-				param_1->mFrames[iVar3];
-			}
+// TEMPLATE: POPCAPGAME1 0x00437920
+// std::vector<Sexy::CharacterImage,std::allocator<Sexy::CharacterImage> >::operator[]
+
+// FUNCTION: POPCAPGAME1 0x00442bd0
+CharacterImage* CharacterMgr::GetCurCharFrame(CharacterInfo* param_1)
+{
+	int aCount = param_1->mFrames.size();
+	if (aCount != 0) {
+		if (mUnk0x24 <= 0) {
+			return &param_1->mFrames.back();
+		}
+
+		int aCurFrame = aCount - mUnk0x24;
+		if (aCurFrame >= 0 && aCurFrame < aCount) {
+			return &param_1->mFrames[aCurFrame];
 		}
 	}
+
+	return NULL;
 }
 
 // FUNCTION: POPCAPGAME1 0x004747b0
