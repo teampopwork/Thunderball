@@ -74,7 +74,7 @@ public:
 
 	int						mDefaultPointSize;
 	uchar					mCharMap[256];	
-	FontLayerList			mFontLayerList;
+	FontLayerList			mFontLayerList; // +0x164
 	FontLayerMap			mFontLayerMap;
 
 	std::string				mSourceFile;
@@ -133,7 +133,7 @@ typedef std::multimap<int, RenderCommand> RenderCommandMap;
 class ImageFont : public Font
 {
 public:	
-	FontData*				mFontData;
+	FontData*				mFontData; // +0x14
 	int						mPointSize;
 	StringVector			mTagVector;
 
