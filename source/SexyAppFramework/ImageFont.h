@@ -30,24 +30,30 @@ class FontLayer
 {
 public:	
 	FontData*				mFontData;
+	char					mPadding1[0x1c];
 	StringVector			mRequiredTags;
 	StringVector			mExcludedTags;	
 	CharData				mCharData[256];	
-	Color					mColorMult;
-	Color					mColorAdd;
-	SharedImageRef			mImage;	
-	int						mDrawMode;
-	Point					mOffset;
-	int						mSpacing;
-	int						mMinPointSize;
-	int						mMaxPointSize;
-	int						mPointSize;
-	int						mAscent;
+	Color					mColorMult; // +0x12040
+	Color					mColorAdd; // +0x12050
+	SharedImageRef			mImage;	// +0x12060
+	char					mPadding2[0x4];
+	bool					mUnk0x12070;
+	char					mPadding3[0xf];
+	int						mUnk0x12080;
+	int						mUnk0x12084;
+	int						mDrawMode; // +0x12088
+	Point					mOffset; // +0x1208c
+	int						mSpacing; // +0x12094
+	int						mMinPointSize; // +0x12098
+	int						mMaxPointSize; // +0x1209c
+	int						mPointSize; // +0x120a0
+	int						mAscent; // +0x120a4
 	int						mAscentPadding; // How much space is above the avg uppercase char
-	int						mHeight;		// 	
+	int						mHeight;		// +0x120ac
 	int						mDefaultHeight; // Max height of font character image rects	
 	int						mLineSpacingOffset; // This plus height should get added between lines
-	int						mBaseOrder;
+	int						mBaseOrder; // +0x120b8
 
 public:
 	FontLayer(FontData* theFontData);
