@@ -567,7 +567,7 @@ void InterfaceMgr::UpdateHighScore(bool param_1)
 	if (aLevelName.empty()) {
 		return;
 	}
-	std::list<HighScoreEntry>* aScores = mBoard->mApp->mHighScoreMgr->GetScores(&aLevelName, false);
+	std::list<HighScoreEntry>* aScores = mBoard->mApp->mHighScoreMgr->GetScores(aLevelName, false);
 	if (aScores != NULL) {
 		mUnk0x64 = aScores->front().mScore;
 		mUnk0x70.assign(aScores->front().mName, 0, (size_t) -1);

@@ -30,7 +30,7 @@ HighScoreMgr::~HighScoreMgr()
 }
 
 // FUNCTION: POPCAPGAME1 0x0045c300
-void HighScoreMgr::CreateDefHighScores(std::list<HighScoreEntry>* theList, std::string* param)
+void HighScoreMgr::CreateDefHighScores(std::list<HighScoreEntry>* theList, const std::string& param)
 {
 	const char* aNames[] = {
 		"Andy", "Anthony", "Ben", "Bill", "Brian", "Ace", "Chad", "Dave",
@@ -39,7 +39,7 @@ void HighScoreMgr::CreateDefHighScores(std::list<HighScoreEntry>* theList, std::
 		"Matt", "Max", "Shawn", "Stephen", "Sukhbir", "Tysen", "Walter", "Wes"
 	};
 
-	bool isAdventure = param->compare(0, param->length(), "_adventure", 10) == 0;
+	bool isAdventure = param.compare(0, param.length(), "_adventure", 10) == 0;
 	int aScore = isAdventure ? 20000000 : 300000;
 
 	for (int i = 0; i < 10; ++i) {
@@ -152,13 +152,13 @@ void HighScoreMgr::Load()
 }
 
 // FUNCTION: POPCAPGAME1 0x00472430
-std::list<HighScoreEntry>* HighScoreMgr::GetScores(std::string* param_1, bool param_2)
+std::list<HighScoreEntry>* HighScoreMgr::GetScores(const std::string& param_1, bool param_2)
 {
-	if (param_1->empty()) {
+	if (param_1.empty()) {
 		return NULL;
 	}
 
-	std::list<HighScoreEntry>& aScores = mHighScores[*param_1];
+	std::list<HighScoreEntry>& aScores = mHighScores[param_1];
 	if (aScores.empty()) {
 		CreateDefHighScores(&aScores, param_1);
 	}
@@ -177,6 +177,6 @@ std::list<HighScoreEntry>* HighScoreMgr::GetScores(std::string* param_1, bool pa
 }
 
 // STUB: POPCAPGAME1 0x00472210
-void HighScoreMgr::Submit(std::string* name, std::string* param2, int score, bool param4, bool param5)
+void HighScoreMgr::Submit(const std::string& theName, const std::string& param_2, int theScore, bool param_4, bool param_5)
 {
 }

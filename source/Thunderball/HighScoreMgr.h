@@ -25,12 +25,12 @@ public:
 	HighScoreMgr();
 	virtual ~HighScoreMgr();
 
-	void CreateDefHighScores(std::list<HighScoreEntry>* theList, std::string* param_1);
+	void CreateDefHighScores(std::list<HighScoreEntry>* theList, const std::string& param_1);
 	void SyncState(DataSync& theSync);
 	void Save();
 	void Load();
-	std::list<HighScoreEntry>* GetScores(std::string* param_1, bool param_2);
-	void Submit(std::string* name, std::string* param2, int score, bool param4, bool param5);
+	std::list<HighScoreEntry>* GetScores( const std::string& param_1, bool param_2);
+	void Submit(const std::string& theName, const std::string& param_2, int theScore, bool param_4, bool param_5);
 };
 
 struct DataSyncFunc_SyncHighScoreEntry { void Sync(DataSync &theSync, HighScoreEntry &theVal) { theVal.SyncState(theSync); } };
