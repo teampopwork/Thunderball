@@ -1368,7 +1368,7 @@ void Board::DeleteReplays(bool param_1)
 }
 
 // FUNCTION: POPCAPGAME1 0x00420920
-bool Board::LoadReplayFile(std::string& param_1)
+bool Board::LoadReplayFile(const std::string& param_1)
 {
 	Buffer aBuffer = Buffer();
 	bool uVar2 = mApp->ReadBufferFromFile(param_1, &aBuffer, true);

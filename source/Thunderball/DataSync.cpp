@@ -209,6 +209,16 @@ void DataWriter::OpenMemory(ulong theLength)
 	mMemoryHandle = new char[theLength];
 }
 
+// FUNCTION: POPCAPGAME1 0x004bbd30
+bool DataWriter::OpenFile(const std::string& theFileName)
+{
+	Close();
+
+	mFileHandle = fopen(theFileName.c_str(), "wb");
+	return mFileHandle != NULL;
+}
+
+
 // FUNCTION: POPCAPGAME1 0x004bbc40
 void DataWriter::Close()
 {
