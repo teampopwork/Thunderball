@@ -83,7 +83,7 @@ AdventureScreen::AdventureScreen(ThunderballApp* theApp)
 		mContinueButton->mLabel = ModVal(0, "SEXY_SEXYMODVAL.\\AdventureScreen.cpp0,45", "Start");
 	}
 
-	mHighScores = mApp->mHighScoreMgr->GetScores(&std::string("_adventure"), false);
+	mHighScores = mApp->mHighScoreMgr->GetScores(std::string("_adventure"), false);
 
 	AddWidget(mContinueButton);
 	AddWidget(mRestartButton);
