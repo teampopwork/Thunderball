@@ -20,6 +20,7 @@
 #include <SexyAppFramework/WidgetManager.h>
 
 #include <math.h>
+#include <winnt.h>
 
 using namespace Sexy;
 
@@ -1834,9 +1835,17 @@ void Sexy::DrawCharacterPlusFrame(Graphics *g, int param_2, int param_3, int par
     ), IMAGE_DLG_BLUEFRAME);
 }
 
-// STUB: POPCAPGAME1 0x0041bb80
+// FUNCTION: POPCAPGAME1 0x0041bb80
 void Sexy::SetAppTitle(std::string& theTitle) {
+	// STRING: POPCAPGAME1 0x005d675c
+	gSexyApp->mTitle = "Peggle Deluxe " + gSexyApp->mProductVersion;
 
+	if (!theTitle.empty()) {
+		// STRING: POPCAPGAME1 0x005d6758
+		gSexyApp->mTitle += " - " + theTitle;
+	}
+
+	SetWindowTextA(gSexyApp->mHWnd, gSexyApp->mTitle.c_str());
 }
 
 // FUNCTION: POPCAPGAME1 0x00436f10

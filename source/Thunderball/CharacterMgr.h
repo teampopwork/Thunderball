@@ -13,12 +13,20 @@ class DataSync;
 class MemoryImage;
 class ImageMgr;
 
+struct CharacterImage {
+	char mUnk0x0[0x18];
+	float mUnk0x18;
+	char mUnk0x1C[0x40];
+	float mEyeBounds[4];
+	int mUnk0x6C[2];
+};
+
 class CharacterInfo {
 public:
 	CharacterInfo();
 	CharacterInfo(const CharacterInfo& other);
 
-	std::vector<int> mFrames;
+	std::vector<CharacterImage> mFrames;
 	std::vector<std::string> mTips;
 	int mUnk0x20;
 	int mUnk0x24;
@@ -93,7 +101,7 @@ public:
 	CharacterInfo* GetCharacterInfoSafe(int param_1);
 	std::string* GetCharacterName(int param_1);
 	std::string* GetCharacterTip(int param_1, unsigned long param_2);
-	int GetCurCharFrame(CharacterInfo* param_1);
+	CharacterImage* GetCurCharFrame(CharacterInfo* param_1);
 	void InitDefault();
 	void Load();
 	void ReadConfig(const std::string& param_1);
