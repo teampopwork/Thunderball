@@ -353,6 +353,7 @@ bool Sexy::StringToInt(const std::string theString, int* theIntVal)
 	return true;
 }
 
+// FUNCTION: POPCAPGAME1 0x00500d70
 bool Sexy::StringToInt(const std::wstring theString, int* theIntVal)
 {
 	*theIntVal = 0;
@@ -521,6 +522,7 @@ bool Sexy::StringToDouble(const std::wstring theString, double* theDoubleVal)
 }
 
 // TODO: Use <locale> for localization of number output?
+// FUNCTION: POPCAPGAME1 0x00517e50
 SexyString Sexy::CommaSeperate(int theValue)
 {	
 	if (theValue == 0)
@@ -1107,7 +1109,7 @@ std::string Sexy::Evaluate(const std::string& theString, const DefinesMap& theDe
 	return anEvaluatedString;
 }
 
-// FUNCTION: POPCAPGAME1 0x00509530
+// FUNCTION: POPCAPGAME1 0x005092a0
 std::string Sexy::XMLDecodeString(const std::string& theString)
 {
 	std::string aNewString;
@@ -1151,6 +1153,7 @@ std::string Sexy::XMLDecodeString(const std::string& theString)
 	return aNewString;
 }
 
+// FUNCTION: POPCAPGAME1 0x00509530
 std::wstring Sexy::XMLDecodeString(const std::wstring& theString)
 {
 	std::wstring aNewString;

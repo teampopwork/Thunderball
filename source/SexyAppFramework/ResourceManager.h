@@ -48,7 +48,7 @@ protected:
 		bool mFromProgram;
 
 		// TEMPLATE: POPCAPGAME1 0x0052b980
-		// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >::_Buynode(void)
+		// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >,0> >::_Buynode(void)
 
 		// FUNCTION: POPCAPGAME1 0x005181a0
 		// Sexy::ResourceManager::BaseRes::BaseRes
@@ -225,5 +225,3 @@ struct ResourceManagerException : public std::exception
 }
 
 #endif //__PROPERTIESPARSER_H__
-
-

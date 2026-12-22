@@ -59,7 +59,7 @@ LevelInfo* StageInfo::GetLevelInfo(int param_1)
 ///////////////////////////////////////////////////////////////////////////////
 
 // TEMPLATE: POPCAPGAME1 0x004dc870
-// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool> >,0> >::_Buynode(void)
+// std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const,bool> >,0> >::_Buynode(void)
 
 // FUNCTION: POPCAPGAME1 0x00461940
 StageMgr::StageMgr(ThunderballApp* theApp)

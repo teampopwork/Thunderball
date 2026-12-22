@@ -12,7 +12,7 @@
 using namespace Sexy;
 
 // TEMPLATE: POPCAPGAME1 0x004baa10
-// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const ,Sexy::MemoryImage *> >,1> >::_Buynode(void)
+// std::_Tree<std::_Tmap_traits<int,Sexy::MemoryImage *,std::greater<int>,std::allocator<std::pair<int const,Sexy::MemoryImage *> >,1> >::_Buynode(void)
 
 // FUNCTION: POPCAPGAME1 0x0044d870
 CollisionMgr::CollisionMgr() : mUnk0x30(0), mUnk0x34(0)
