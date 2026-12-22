@@ -198,7 +198,7 @@ class Board : public Widget, public ButtonListener
 	void     CalcEndLevelDialog();
 	void     PlayMusic();
 	void     DeleteReplays(bool param_1);
-	bool     LoadReplayFile(std::string& param_1);
+	bool     LoadReplayFile(const std::string& param_1);
 	PhysObj* FindObj(PhysObj* param_1, bool param_2);
 	void     Reload();
 	void     Clear(bool param_1);
