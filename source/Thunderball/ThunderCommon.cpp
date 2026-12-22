@@ -14,6 +14,7 @@
 #include <SexyAppFramework/EditWidget.h>
 #include <SexyAppFramework/Font.h>
 #include <SexyAppFramework/Graphics.h>
+#include <SexyAppFramework/ImageFont.h>
 #include <SexyAppFramework/Insets.h>
 #include <SexyAppFramework/ListWidget.h>
 #include <SexyAppFramework/Rect.h>
@@ -44,9 +45,81 @@ float Sexy::GetMaxGunAngle()
 	);
 }
 
-// STUB: POPCAPGAME1 0x0040b570
+// FUNCTION: POPCAPGAME1 0x00405230
+static Color colorRgbaDouble(double theR, double theG, double theB, double theA) {
+	return Color(theR * 255.0, theG * 255.0, theB * 255.0, theA * 255.0);
+}
+
+// FUNCTION: POPCAPGAME1 0x0040b570
 void Sexy::SetButtonFontColor(int color)
 {
+	// These are in groups of 3 colors. Maybe it's like text + fill + outline.
+	// GLOBAL: POPCAPGAME1 0x006505b0
+	static Color gButtonColors[51] = {
+		colorRgbaDouble(0.34, 0.03, 0.0, 0.8),
+		Color(0xffba02),
+		colorRgbaDouble(0.99, 0.37, 0.0, 1.0),
+		colorRgbaDouble(0.3, 0.0, 0.05, 0.8),
+		Color(0xfac841),
+		colorRgbaDouble(1.0, 0.69, 0.0, 1.0),
+		colorRgbaDouble(0.77, 0.08, 0.0, 0.8),
+		Color(0xf6fd42),
+		colorRgbaDouble(0.96, 0.7, 0.08, 1.0),
+		Color(0x821c01),
+		Color(0xfff3a3),
+		Color(0xffcc00),
+		Color(0xb32702),
+		Color(0xfffada),
+		Color(0xffe400),
+		Color(0xe55e04),
+		Color(0xffffff),
+		Color(0xfffeac),
+		colorRgbaDouble(0.06, 0.37, 0.08, 0.8),
+		Color(0xd3f65c),
+		colorRgbaDouble(0.04, 0.87, 0.16, 1.0),
+		colorRgbaDouble(0.06, 0.37, 0.08, 0.8),
+		Color(0xd3f65c),
+		colorRgbaDouble(0.04, 0.87, 0.16, 1.0),
+		colorRgbaDouble(0.32, 0.05, 0.45, 0.8),
+		Color(0xf3b1fd),
+		colorRgbaDouble(0.87, 0.33, 1.0, 1.0),
+		colorRgbaDouble(0.33, 0.06, 0.32, 0.8),
+		Color(0xf5b3ff),
+		colorRgbaDouble(0.82, 0.32, 0.92, 1.0),
+		colorRgbaDouble(0.36, 0.12, 0.33, 1.0),
+		Color(0xfb54ea),
+		colorRgbaDouble(0.8, 0.17, 0.72, 1.0),
+		colorRgbaDouble(0.38, 0.01, 0.34, 1.0),
+		Color(0xfe94e7),
+		colorRgbaDouble(0.88, 0.55, 0.94, 1.0),
+		colorRgbaDouble(0.9, 0.2, 0.8, 1.0),
+		Color(0xfdb6f7),
+		colorRgbaDouble(1.0, 0.6, 1.0, 1.0),
+		Color(0x1333d8),
+		Color(0x65f3f8),
+		Color(0x4cc4f7),
+		Color(0x1a3bd6),
+		Color(0xffffff),
+		Color(0xd2f7ff),
+		Color(0xa5dcc),
+		Color(0xc2f6ff),
+		Color(0x7ffaff),
+		Color(0x6a29),
+		Color(0xfffde4),
+		Color(0xf6ff00)
+	};
+	
+	ImageFont* font_button = static_cast<ImageFont*>(FONT_BUTTON);
+	FontLayerList& aList = font_button->mFontData->mFontLayerList;
+	int i = 0;
+	for (FontLayerList::iterator it = aList.begin(); it != aList.end(); ++it) {
+		if (i == 2) {
+			it->mColorAdd = gButtonColors[color * 3 + 2];
+		} else {
+			it->mColorMult = gButtonColors[color * 3 + i];
+		}
+		i = i + 1;
+	}
 }
 
 // FUNCTION: POPCAPGAME1 0x0049c390

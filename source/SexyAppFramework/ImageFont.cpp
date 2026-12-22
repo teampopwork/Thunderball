@@ -133,16 +133,19 @@ CharData::CharData()
 }
 
 // FUNCTION: POPCAPGAME1 0x004ea500
-FontLayer::FontLayer(FontData* theFontData)
-{	
-	mFontData = theFontData;	
+FontLayer::FontLayer(FontData* theFontData) :
+	mUnk0x12084(0xf),
+	mUnk0x12080(0),
+	mUnk0x12070(false)
+{
+	mFontData = theFontData;
 	mDrawMode = -1;
+	mMinPointSize = -1;
+	mMaxPointSize = -1;
 	mSpacing = 0;
 	mPointSize = 0;
 	mAscent = 0;
-	mAscentPadding = 0;
-	mMinPointSize = -1;
-	mMaxPointSize = -1;	
+	mAscentPadding = 0;	
 	mHeight = 0;
 	mDefaultHeight = 0;
 	mColorMult = Color::White;
@@ -153,6 +156,9 @@ FontLayer::FontLayer(FontData* theFontData)
 
 // FUNCTION: POPCAPGAME1 0x004ea660
 FontLayer::FontLayer(const FontLayer& theFontLayer) :	
+	mUnk0x12084(0xf),
+	mUnk0x12080(0),
+	mUnk0x12070(false),
 	mFontData(theFontLayer.mFontData),
 	mRequiredTags(theFontLayer.mRequiredTags),
 	mExcludedTags(theFontLayer.mExcludedTags),
