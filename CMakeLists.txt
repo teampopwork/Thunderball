@@ -31,6 +31,7 @@ endif()
 add_subdirectory(source/ImageLib)
 add_subdirectory(source/PakLib)
 add_subdirectory(source/SexyAppFramework)
+add_subdirectory(source/PeggleAimProbe)
 set(SEXYAPP_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/source)
 add_subdirectory(source/Thunderball)
 
